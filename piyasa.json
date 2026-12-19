@@ -92,6 +92,10 @@
   "2026-11": {
    "a": 2850.88,
    "w": 2952.1
+  },
+  "2026-12": {
+   "a": 3031.19,
+   "w": 3135.93
   }
  },
  "yekdemTahmin": [
@@ -159,16 +163,11 @@
  },
  "haberler": [
   {
-   "baslik": "Çivril ve Bekilli-2 Depolamalı GES imar planları 15 gün süreyle askıya çıktı",
-   "url": "https://yesilhaber.net/civril-bekilli-2-depolamali-ges-imar-planlari/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-19"
-  },
-  {
    "baslik": "2027 VAP desteğinde yatırımın 5 milyon TL’yi aşması gerekiyor",
    "url": "https://yesilhaber.net/2027-vap-destegi-yatirim-esigi/",
    "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-19",
+   "elle": true
   },
   {
    "baslik": "Enerji verimliliği desteklerinde 2027 yılı üst limitleri belli oldu",
@@ -229,7 +228,120 @@
    "url": "https://yesilekonomi.com/elmadag-1-depolamali-ges-gecici-kabulu-yapildi/",
    "kaynak": "Yeşil Ekonomi",
    "tarih": "2026-12-14"
+  },
+  {
+   "baslik": "2027’de 36 depolamalı santral YEKDEM desteği sağlayacak",
+   "url": "https://yesilekonomi.com/2027de-36-depolamali-santral-yekdem-destegi-saglayacak/",
+   "kaynak": "Yeşil Ekonomi",
+   "tarih": "2026-12-11"
   }
  ],
- "yekdemTahminElle": {}
+ "yekdemTahminElle": {},
+ "haberOto": [
+  {
+   "baslik": "Çivril ve Bekilli-2 Depolamalı GES imar planları 15 gün süreyle askıya çıktı",
+   "url": "https://yesilhaber.net/civril-bekilli-2-depolamali-ges-imar-planlari/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-19"
+  },
+  {
+   "baslik": "2027 VAP desteğinde yatırımın 5 milyon TL’yi aşması gerekiyor",
+   "url": "https://yesilhaber.net/2027-vap-destegi-yatirim-esigi/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-19"
+  },
+  {
+   "baslik": "Enerji verimliliği desteklerinde 2027 yılı üst limitleri belli oldu",
+   "url": "https://www.enerjigunlugu.net/enerji-verimliligi-desteklerinde-2027-yili-ust-limitleri-belli-oldu-71055h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-19"
+  },
+  {
+   "baslik": "Esan Eczacıbaşı’dan Aksaray’da 50 MW’lık GES",
+   "url": "https://www.enerjigunlugu.net/esan-eczacibasidan-aksarayda-50-mwlik-ges-71043h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-18"
+  },
+  {
+   "baslik": "Bayraktar: 2027 enerji desteği 605 milyar lira olarak belirlendi",
+   "url": "https://www.enerjigunlugu.net/bayraktar-2027-enerji-destegi-605-milyar-lira-olarak-belirlendi-71032h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-18"
+  },
+  {
+   "baslik": "Türk Altın üç GES’i devraldı: Yüzde 78 tahmini nasıl hesaplandı?",
+   "url": "https://yesilhaber.net/turk-altin-baskale-ges-devri/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-18"
+  },
+  {
+   "baslik": "Ofis Yem’in Sungurlu GES’i üretime geçti: 4,4 milyon kWh öngörüsü",
+   "url": "https://yesilhaber.net/ofis-yem-sungurlu-ges-uretim/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-18"
+  },
+  {
+   "baslik": "GÜNDER, çatı tipi lisanslı GES modeli önerdi",
+   "url": "https://www.enerjigunlugu.net/gunder-cati-tipi-lisansli-ges-modeli-onerdi-71031h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-17"
+  },
+  {
+   "baslik": "Sungurlu'da güneşten elektrik üretimi başladı",
+   "url": "https://www.enerjigunlugu.net/sungurluda-gunesten-elektrik-uretimi-basladi-71024h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-17"
+  },
+  {
+   "baslik": "Bağcılar Belediyesi Erzurum’da GES kuracak",
+   "url": "https://www.enerjigunlugu.net/bagcilar-belediyesi-erzurumda-ges-kuracak-71018h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-17"
+  },
+  {
+   "baslik": "Cumhurbaşkanlığı yeni bir GES yatırımı yapacak",
+   "url": "https://yesilekonomi.com/cumhurbaskanligi-yeni-bir-ges-yatirimi-yapacak/",
+   "kaynak": "Yeşil Ekonomi",
+   "tarih": "2026-12-15"
+  },
+  {
+   "baslik": "Sekiz GES projesi 38 milyon Avro hibe sağlayacak",
+   "url": "https://yesilekonomi.com/sekiz-ges-projesi-38-milyon-avro-hibe-saglayacak/",
+   "kaynak": "Yeşil Ekonomi",
+   "tarih": "2026-12-15"
+  },
+  {
+   "baslik": "Elmadağ-1 depolamalı GES geçici kabulü yapıldı",
+   "url": "https://yesilekonomi.com/elmadag-1-depolamali-ges-gecici-kabulu-yapildi/",
+   "kaynak": "Yeşil Ekonomi",
+   "tarih": "2026-12-14"
+  },
+  {
+   "baslik": "2027’de 36 depolamalı santral YEKDEM desteği sağlayacak",
+   "url": "https://yesilekonomi.com/2027de-36-depolamali-santral-yekdem-destegi-saglayacak/",
+   "kaynak": "Yeşil Ekonomi",
+   "tarih": "2026-12-11"
+  },
+  {
+   "baslik": "Ulusal Elektrik Şebekesi 2024 Yılı Emisyon Faktörü açıklandı",
+   "url": "https://yesilekonomi.com/ulusal-elektrik-sebekesi-2024-yili-emisyon-faktoru-aciklandi/",
+   "kaynak": "Yeşil Ekonomi",
+   "tarih": "2026-12-10"
+  }
+ ],
+ "haberPanel": {
+  "ekle": [
+   {
+    "baslik": "2027 VAP desteğinde yatırımın 5 milyon TL’yi aşması gerekiyor",
+    "url": "https://yesilhaber.net/2027-vap-destegi-yatirim-esigi/",
+    "kaynak": "Yeşil Haber",
+    "tarih": "2026-12-19"
+   }
+  ],
+  "gizle": [
+   {
+    "url": "https://yesilhaber.net/civril-bekilli-2-depolamali-ges-imar-planlari/"
+   }
+  ]
+ }
 }
