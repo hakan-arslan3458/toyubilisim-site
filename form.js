@@ -1,0 +1,55 @@
+(() => {
+  const f = document.querySelector('#basvuru'); if (!f) return;
+  const MB = 1048576, SINIR = 20 * MB, ADET = 15;
+  const IZIN = { fatura: ['pdf', 'jpg', 'jpeg', 'png', 'heic'], tuketim: ['xlsx', 'xls', 'csv'] };
+  const secili = { fatura: [], tuketim: [] }, durum = f.querySelector('.durum'), dugme = f.querySelector('[type=submit]');
+  const boyut = n => n >= MB ? (n / MB).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  const hepsi = () => [...secili.fatura, ...secili.tuketim];
+  const yaz = (m, hata) => { durum.textContent = m; durum.classList.toggle('hata', !!hata); };
+  function liste(t) {
+    const ul = f.querySelector(`[data-liste=${t}]`); ul.replaceChildren();
+    secili[t].forEach((d, i) => {
+      const li = document.createElement('li'), s = document.createElement('span'), b = document.createElement('button');
+      s.textContent = `${d.name} (${boyut(d.size)})`; b.type = 'button'; b.textContent = 'Kaldır'; b.setAttribute('aria-label', d.name + ' dosyasını kaldır');
+      b.onclick = () => { secili[t].splice(i, 1); liste(t); yaz(''); };
+      li.append(s, b); ul.append(li);
+    });
+  }
+  function ekle(t, gelen) {
+    const ret = [];
+    for (const d of gelen) {
+      const uz = d.name.toLowerCase().split('.').pop();
+      if (!IZIN[t].includes(uz)) { ret.push(`${d.name} bu alana eklenemez. Kabul edilenler: ${IZIN[t].join(', ')}.`); continue; }
+      if (!d.size) { ret.push(`${d.name} boş görünüyor.`); continue; }
+      if (secili[t].some(x => x.name === d.name && x.size === d.size)) continue;
+      if (hepsi().length >= ADET) { ret.push(`En çok ${ADET} dosya ekleyebilirsiniz.`); break; }
+      if (hepsi().reduce((a, x) => a + x.size, d.size) > SINIR) { ret.push(`${d.name} eklenmedi: dosyaların toplamı 20 MB'ı geçiyor.`); continue; }
+      secili[t].push(d);
+    }
+    liste(t); yaz(ret.join(' '), ret.length);
+  }
+  f.querySelectorAll('input[type=file]').forEach(g => {
+    g.onchange = () => { ekle(g.dataset.tur, g.files); g.value = ''; };
+    const k = g.closest('.birak');
+    for (const o of ['dragover', 'dragleave', 'drop']) k.addEventListener(o, e => { e.preventDefault(); k.classList.toggle('ustunde', o === 'dragover'); if (o === 'drop') ekle(g.dataset.tur, e.dataTransfer.files); });
+  });
+  const oku = d => new Promise((ok, ret) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = ret; r.readAsDataURL(d); });
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); if (dugme.disabled) return;
+    const v = new FormData(f), al = k => (v.get(k) || '').trim();
+    if (!al('aciklama') && !hepsi().length && !v.get('teklif')) { yaz('Bir dosya ekleyin, sorunuzu yazın veya fiyat teklifi kutusunu işaretleyin.', true); return; }
+    dugme.disabled = true; dugme.textContent = 'Gönderiliyor…'; yaz(hepsi().length ? 'Dosyalar yükleniyor, sayfayı kapatmayın.' : '');
+    try {
+      const dosyalar = [];
+      for (const tur of ['fatura', 'tuketim']) for (const d of secili[tur]) dosyalar.push({ tur, ad: d.name, veri: await oku(d) });
+      const y = await fetch(f.dataset.adres, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
+        firma: al('firma'), ad: al('ad'), eposta: al('eposta'), telefon: al('telefon'), konular: v.getAll('konular'), teklif: !!v.get('teklif'), aciklama: al('aciklama'), web: al('web'), dosyalar }) });
+      const s = await y.json(); if (!s.tamam) throw Object.assign(new Error(), { kod: s.hata });
+      const k = document.querySelector('#gonderildi'); f.hidden = true; k.hidden = false; k.focus();
+    } catch (h) {
+      const m = { eksik: 'Firma, ad soyad ve e-posta alanlarını kontrol edin.', dosya: 'Dosyalardan biri kabul edilmedi. Türünü ve boyutunu kontrol edin.' };
+      yaz((m[h.kod] || 'Başvurunuz gönderilemedi. Bilgileriniz formda duruyor, biraz sonra yeniden deneyin.') + ` Sorun sürerse ${f.dataset.eposta} adresine yazın.`, true);
+      dugme.disabled = false; dugme.textContent = 'Gönder';
+    }
+  });
+})();
