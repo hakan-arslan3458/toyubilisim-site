@@ -135,3 +135,8 @@ button.dugme{border:0;font-family:"DM Sans",Arial,sans-serif;cursor:pointer}butt
 .piyasa section:last-of-type table{font-size:16px}.piyasa section:last-of-type td{color:inherit}.yok{color:#8593a6}
 .dip{margin-top:16px;font-size:15px;color:var(--soluk);max-width:980px}
 .haberler{border-top:1px solid var(--cizgi)}.haberler ul{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}.haberler li a{display:block;padding:20px 0;border-top:1px solid var(--cizgi);text-decoration:none;height:100%}.haberler li span{display:block;font-size:15px;color:var(--soluk)}.haberler li b{font-weight:650;font-size:19px;line-height:1.4}.haberler li a:hover b{text-decoration:underline}
+/* fatura kalemleri */
+.fatura table{width:100%;border-collapse:collapse}.fatura th,.fatura td{text-align:left;padding:14px 24px 14px 0;border-bottom:1px solid var(--cizgi)}.fatura thead th{font-size:16px;border-bottom:2px solid var(--murekkep)}.fatura tbody th{font-weight:650;width:30%}.fatura td{color:var(--soluk)}
+.fatura section{display:grid;grid-template-columns:30% 1fr;margin-top:88px;scroll-margin-top:32px}.fatura section>div:first-child p{color:var(--soluk);margin-top:10px;padding-right:48px;line-height:1.45}
+.fatura section>div+div{max-width:780px}.fatura .tanim{font-size:21px;line-height:1.5}.fatura h3{font-size:19px;margin:28px 0 6px}
+.hesap{background:var(--panel);padding:22px 26px;margin-top:32px}.hesap p{font-size:20px;margin:6px 0;font-variant-numeric:tabular-nums}.hesap small{font-size:16px;color:var(--soluk)}.muaf{margin-top:28px;font-weight:600}.fatura .dip{margin-top:88px}
