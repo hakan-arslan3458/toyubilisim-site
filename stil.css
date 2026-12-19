@@ -140,3 +140,4 @@ button.dugme{border:0;font-family:"DM Sans",Arial,sans-serif;cursor:pointer}butt
 .fatura section{display:grid;grid-template-columns:30% 1fr;margin-top:88px;scroll-margin-top:32px}.fatura section>div:first-child p{color:var(--soluk);margin-top:10px;padding-right:48px;line-height:1.45}
 .fatura section>div+div{max-width:780px}.fatura .tanim{font-size:21px;line-height:1.5}.fatura h3{font-size:19px;margin:28px 0 6px}
 .hesap{background:var(--panel);padding:22px 26px;margin-top:32px}.hesap p{font-size:20px;margin:6px 0;font-variant-numeric:tabular-nums}.hesap small{font-size:16px;color:var(--soluk)}.muaf{margin-top:28px;font-weight:600}.fatura .dip{margin-top:88px}
+.piyasa tbody th small{font-weight:500;font-size:14px;color:#9a4600;margin-left:8px}.piyasa i.b.kismi{background:repeating-linear-gradient(135deg,var(--gunes) 0 3px,#ffd9b8 3px 8px)}

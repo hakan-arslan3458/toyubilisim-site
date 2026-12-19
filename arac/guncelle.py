@@ -59,7 +59,7 @@ def haber_sec(v, bugun):
         if sayac[h['kaynak']] <= 5: sec.append(h)
     v['haberler'] = sorted(sec, key=lambda h: h['tarih'], reverse=True)
 
-def panel(v, gelen):
+def panel(v, gelen, bugun):
     """Yönetici panelinde girilen değerleri uygular. Panel, otomatik değerlerin önündedir; null değeri kaldırır."""
     gelen = dict(gelen); n = gelen.pop('haber', {'ekle': [], 'gizle': []})
     for h in n['ekle'] + n['gizle']:
@@ -72,8 +72,10 @@ def panel(v, gelen):
         for x in d.values():
             if x is not None and (isinstance(x, bool) or not isinstance(x, (int, float)) or not 0 <= x < 20000): raise ValueError(f'Geçersiz değer: {ay}')
         if 'ptf' in d or 'agirlikli' in d:
-            p = v['ptf'].pop(ay, {})
-            p = {'a': d.get('ptf', p.get('a')), 'w': d.get('agirlikli', p.get('w'))}
+            o = v['ptf'].pop(ay, {})
+            p = {'a': d.get('ptf', o.get('a')), 'w': d.get('agirlikli', o.get('w'))}
+            # Ay bitmeden girilen değer, ay bittikten sonra değiştirilene kadar kesinleşmemiş sayılır.
+            if ay >= f'{bugun.year}-{bugun.month:02}' or (o.get('kismi') and (o['a'], o['w']) == (p['a'], p['w'])): p['kismi'] = True
             if p['a'] is not None: v['ptf'][ay] = p
         for alan, hedef in (('tahmin', elle), ('gerceklesen', v['yekdemGerceklesen'])):
             if alan in d:
@@ -95,7 +97,7 @@ if __name__ == '__main__':
         haberler(v)
         try: eksik = ptf(v, bugun)
         except Exception as h: hata = h
-    try: yeni = json.loads(json.dumps(v)); panel(yeni, panel_oku()); v = yeni
+    try: yeni = json.loads(json.dumps(v)); panel(yeni, panel_oku(), bugun); v = yeni
     except Exception as h:
         print('Panel okunamadı:', h)
         if tam: hata = hata or h  # geçici kesintide her saat uyarma, sabahki çalışmada uyar
