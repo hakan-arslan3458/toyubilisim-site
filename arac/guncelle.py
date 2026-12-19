@@ -36,7 +36,7 @@ def ptf(v, bugun):
         v['ptf'][f'{y}-{a:02}'] = ptf_oku(pdf, y, a); y, a = sonraki(y, a)
 
 def haberler(v):
-    tum = {h['url']: h for h in v['haberler']}
+    tum = {h['url']: h for h in v.get('haberOto', v['haberler'])}
     for ad, url in AKISLAR:
         try: kok = ET.fromstring(indir(url).strip())
         except Exception as h: print('Akış okunamadı:', ad, h); continue
@@ -45,14 +45,27 @@ def haberler(v):
             if not b or len(b) > 200 or not ILGILI.search(b) or DISLA.search(b): continue
             if urlparse(l).scheme != 'https' or urlparse(l).hostname != urlparse(url).hostname: continue
             tum[l] = {'baslik': b, 'url': l, 'kaynak': ad, 'tarih': email.utils.parsedate_to_datetime(i.findtext('pubDate')).astimezone(dt.timezone(dt.timedelta(hours=3))).date().isoformat()}
-    sayac, sec = {}, []
-    for h in sorted(tum.values(), key=lambda h: h['tarih'], reverse=True):
+    v['haberOto'] = sorted(tum.values(), key=lambda h: h['tarih'], reverse=True)[:40]
+
+def haber_sec(v, bugun):
+    """Sitede görünen 12 haber: panelden eklenenler (30 gün) ve gizlenmemiş otomatik haberler."""
+    p = v.get('haberPanel', {'ekle': [], 'gizle': []})
+    sinir = (bugun - dt.timedelta(days=30)).isoformat()
+    sec = [{**h, 'elle': True} for h in sorted(p['ekle'], key=lambda h: h['tarih'], reverse=True) if h['tarih'] >= sinir][:12]
+    disla, sayac = {h['url'] for h in p['ekle'] + p['gizle']}, {}
+    for h in v.get('haberOto', [h for h in v['haberler'] if not h.get('elle')]):
+        if h['url'] in disla or len(sec) == 12: continue
         sayac[h['kaynak']] = sayac.get(h['kaynak'], 0) + 1
         if sayac[h['kaynak']] <= 5: sec.append(h)
-    v['haberler'] = sec[:12]
+    v['haberler'] = sorted(sec, key=lambda h: h['tarih'], reverse=True)
 
 def panel(v, gelen):
     """Yönetici panelinde girilen değerleri uygular. Panel, otomatik değerlerin önündedir; null değeri kaldırır."""
+    gelen = dict(gelen); n = gelen.pop('haber', {'ekle': [], 'gizle': []})
+    for h in n['ekle'] + n['gizle']:
+        if not re.match(r'https?://', h['url']): raise ValueError('Geçersiz haber bağlantısı')
+    v['haberPanel'] = {'ekle': [{a: str(h[a]) for a in ('baslik', 'url', 'kaynak', 'tarih')} for h in n['ekle']], 'gizle': [{'url': h['url']} for h in n['gizle']]}
+    for h in v['haberPanel']['ekle']: dt.date.fromisoformat(h['tarih'])
     elle = v.setdefault('yekdemTahminElle', {})
     for ay, d in sorted(gelen.items()):
         if not re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])', ay): raise ValueError(f'Geçersiz ay: {ay}')
@@ -86,6 +99,7 @@ if __name__ == '__main__':
     except Exception as h:
         print('Panel okunamadı:', h)
         if tam: hata = hata or h  # geçici kesintide her saat uyarma, sabahki çalışmada uyar
+    haber_sec(v, bugun)
     if json.dumps(v) != once: v['guncel'] = bugun.isoformat(); DOSYA.write_text(json.dumps(v, ensure_ascii=False, indent=1))
     print('Son PTF ayı:', max(v['ptf']), '| haber:', len(v['haberler']))
     # Dosya yazıldıktan sonra uyar: iş akışı hata verir, GitHub e-posta gönderir.
