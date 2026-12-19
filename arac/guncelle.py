@@ -1,5 +1,5 @@
 """piyasa.json dosyasını günceller: yeni ayın PTF ortalaması (EPİAŞ aylık raporu) ve sektör haberi başlıkları."""
-import datetime as dt, email.utils, io, json, pathlib, re, sys, urllib.error, urllib.request
+import datetime as dt, email.utils, io, json, os, pathlib, re, sys, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 import pypdf
@@ -51,16 +51,45 @@ def haberler(v):
         if sayac[h['kaynak']] <= 5: sec.append(h)
     v['haberler'] = sec[:12]
 
+def panel(v, gelen):
+    """Yönetici panelinde girilen değerleri uygular. Panel, otomatik değerlerin önündedir; null değeri kaldırır."""
+    elle = v.setdefault('yekdemTahminElle', {})
+    for ay, d in sorted(gelen.items()):
+        if not re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])', ay): raise ValueError(f'Geçersiz ay: {ay}')
+        for x in d.values():
+            if x is not None and (isinstance(x, bool) or not isinstance(x, (int, float)) or not 0 <= x < 20000): raise ValueError(f'Geçersiz değer: {ay}')
+        if 'ptf' in d or 'agirlikli' in d:
+            p = v['ptf'].pop(ay, {})
+            p = {'a': d.get('ptf', p.get('a')), 'w': d.get('agirlikli', p.get('w'))}
+            if p['a'] is not None: v['ptf'][ay] = p
+        for alan, hedef in (('tahmin', elle), ('gerceklesen', v['yekdemGerceklesen'])):
+            if alan in d:
+                hedef.pop(ay, None)
+                if d[alan] is not None: hedef[ay] = d[alan]
+    for k in ('ptf', 'yekdemTahminElle', 'yekdemGerceklesen'): v[k] = dict(sorted(v[k].items()))
+    if not v['ptf']: raise ValueError('PTF listesi boş kalamaz')
+
+def panel_oku():
+    y = json.loads(indir(os.environ['PANEL_ADRESI'] + '?veri=fiyat'))
+    if not y.get('tamam') or not isinstance(y.get('fiyat'), dict): raise ValueError(f'Panel yanıtı beklenmedik: {str(y)[:200]}')
+    return y['fiyat']
+
 if __name__ == '__main__':
     v = json.loads(DOSYA.read_text()); once = json.dumps(v)
     bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
-    haberler(v); hata = None
-    try: eksik = ptf(v, bugun)
-    except Exception as h: eksik, hata = None, h
+    hata = eksik = None; tam = os.environ.get('YALNIZ_PANEL') != 'true'
+    if tam:
+        haberler(v)
+        try: eksik = ptf(v, bugun)
+        except Exception as h: hata = h
+    try: yeni = json.loads(json.dumps(v)); panel(yeni, panel_oku()); v = yeni
+    except Exception as h:
+        print('Panel okunamadı:', h)
+        if tam: hata = hata or h  # geçici kesintide her saat uyarma, sabahki çalışmada uyar
     if json.dumps(v) != once: v['guncel'] = bugun.isoformat(); DOSYA.write_text(json.dumps(v, ensure_ascii=False, indent=1))
     print('Son PTF ayı:', max(v['ptf']), '| haber:', len(v['haberler']))
     # Dosya yazıldıktan sonra uyar: iş akışı hata verir, GitHub e-posta gönderir.
-    if hata: print('PTF okunamadı:', hata)
+    if hata: print('Uyarı:', hata)
     if eksik and (bugun - dt.date(*sonraki(*eksik), 1)).days > 15: hata = f'{eksik} raporu hâlâ bulunamadı'; print(hata)
-    if not any(f'{bugun.year}-{bugun.month:02}' in k['deger'] for k in v['yekdemTahmin']) and bugun.day > 5: hata = 'Bu ay için EPDK YEKDEM tahmini girilmemiş'; print(hata)
+    if tam and not v.get('yekdemTahminElle', {}).get(f'{bugun.year}-{bugun.month:02}') and not any(f'{bugun.year}-{bugun.month:02}' in k['deger'] for k in v['yekdemTahmin']) and bugun.day > 5: hata = 'Bu ay için EPDK YEKDEM tahmini girilmemiş'; print(hata)
     pathlib.Path('/tmp/uyari').write_text(str(hata or ''))

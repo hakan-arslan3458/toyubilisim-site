@@ -7,7 +7,7 @@ const n=x=>x==null?'<span class="yok">–</span>':x.toLocaleString('tr-TR',{mini
 const ayAd=a=>AY[+a.slice(5)-1]+' '+a.slice(0,4), gun=t=>`${+t.slice(8)} ${AY[+t.slice(5,7)-1]} ${t.slice(0,4)}`;
 export function icerik(v){
  const son=Object.keys(v.ptf).sort().at(-1),yil=+son.slice(0,4),P=v.ptf,G=v.yekdemGerceklesen;
- const tahmin=a=>{let d=null;for(const t of v.yekdemTahmin)if(a in t.deger)d=t.deger[a];return d};
+ const tahmin=a=>{if(v.yekdemTahminElle?.[a]!=null)return v.yekdemTahminElle[a];let d=null;for(const t of v.yekdemTahmin)if(a in t.deger)d=t.deger[a];return d};
  const anahtar=(y,i)=>`${y}-${String(i+1).padStart(2,'0')}`,once=P[anahtar(yil-1,+son.slice(5)-1)];
  const ayOnce=son.slice(5)==='01'?anahtar(yil-1,11):anahtar(yil,+son.slice(5)-2);
  const fark=(a,b)=>{const f=(a/b-1)*100;return `${Math.abs(f).toLocaleString('tr-TR',{maximumFractionDigits:1})}`.replace(/^/,'%')+(f<0?' düşük':' yüksek')};
