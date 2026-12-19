@@ -163,11 +163,16 @@
  },
  "haberler": [
   {
+   "baslik": "Çivril ve Bekilli-2 Depolamalı GES imar planları 15 gün süreyle askıya çıktı",
+   "url": "https://yesilhaber.net/civril-bekilli-2-depolamali-ges-imar-planlari/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-19"
+  },
+  {
    "baslik": "2027 VAP desteğinde yatırımın 5 milyon TL’yi aşması gerekiyor",
    "url": "https://yesilhaber.net/2027-vap-destegi-yatirim-esigi/",
    "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-19",
-   "elle": true
+   "tarih": "2026-12-19"
   },
   {
    "baslik": "Enerji verimliliği desteklerinde 2027 yılı üst limitleri belli oldu",
@@ -228,12 +233,6 @@
    "url": "https://yesilekonomi.com/elmadag-1-depolamali-ges-gecici-kabulu-yapildi/",
    "kaynak": "Yeşil Ekonomi",
    "tarih": "2026-12-14"
-  },
-  {
-   "baslik": "2027’de 36 depolamalı santral YEKDEM desteği sağlayacak",
-   "url": "https://yesilekonomi.com/2027de-36-depolamali-santral-yekdem-destegi-saglayacak/",
-   "kaynak": "Yeşil Ekonomi",
-   "tarih": "2026-12-11"
   }
  ],
  "yekdemTahminElle": {},
@@ -330,18 +329,7 @@
   }
  ],
  "haberPanel": {
-  "ekle": [
-   {
-    "baslik": "2027 VAP desteğinde yatırımın 5 milyon TL’yi aşması gerekiyor",
-    "url": "https://yesilhaber.net/2027-vap-destegi-yatirim-esigi/",
-    "kaynak": "Yeşil Haber",
-    "tarih": "2026-12-19"
-   }
-  ],
-  "gizle": [
-   {
-    "url": "https://yesilhaber.net/civril-bekilli-2-depolamali-ges-imar-planlari/"
-   }
-  ]
+  "ekle": [],
+  "gizle": []
  }
 }
