@@ -1,4 +1,4 @@
-// piyasa.json verisinden sayfa içeriğini üretir. Doğrudan çalıştırılırsa piyasa.html içindeki işaretli bölümü yeniler.
+// piyasa.json verisinden sayfa içeriğini üretir. Doğrudan çalıştırılırsa piyasa.html ve index.html içindeki işaretli bölümleri yeniler.
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
@@ -33,10 +33,18 @@ export function icerik(v,bugun=new Date(Date.now()+108e5).toISOString().slice(0,
 <section aria-labelledby="pk"><h2 id="pk">EPDK ${tYil} tahminini ne zaman değiştirdi?</h2><table><thead><tr><th scope="col">Resmî Gazete</th>${AY.map(a=>`<th scope="col">${a.slice(0,3)}</th>`).join('')}</tr></thead><tbody>${v.yekdemTahmin.filter(t=>Object.keys(t.deger).some(a=>a.startsWith(tYil+'-'))).map(t=>`<tr><th scope="row"><a href="${k(t.url)}" title="${k(t.karar)}">${gun(t.tarih)}</a></th>${AY.map((_,i)=>`<td>${n(t.deger[anahtar(tYil,i)])}</td>`).join('')}</tr>`).join('')}</tbody></table></section>
 <p class="dip">Kaynaklar: PTF için <a href="https://www.epias.com.tr/">EPİAŞ</a> Elektrik Piyasaları Aylık Raporları, YEKDEM tahmini için Resmî Gazete’de yayımlanan EPDK kararları${gAy?', gerçekleşen YEKDEM için EPİAŞ Şeffaflık Platformu':''}.${v.guncel?` Son güncelleme: ${gun(v.guncel)}.`:''} Bilgi amaçlıdır; sözleşme ve fatura işlemlerinde resmî yayınları esas alın.</p></div>
 <section class="bolum ic haberler" id="haberler"><div class="bas"><h2>Sektörden haberler</h2><p>Enerji yayınlarından seçilen başlıklar. Haberin tamamı kaynağında açılır.</p></div><ul>${v.haberler.map(h=>`<li><a href="${k(h.url)}" target="_blank" rel="noopener"><span>${k(h.kaynak)}, ${gun(h.tarih)}</span><b>${k(h.baslik)}</b></a></li>`).join('')}</ul></section>`}
+/** Ana sayfadaki kısa bölüm: son kesin değerler, son 12 ayın PTF'si ve üç haber. */
+export function ozet(v){
+ const P=v.ptf,G=v.yekdemGerceklesen,hep=Object.keys(P).sort(),tam=hep.filter(a=>!P[a].kismi).at(-1),g=Object.keys(G).sort().at(-1),ay=hep.slice(-12),enb=Math.max(...ay.map(a=>P[a].a));
+ return `<section class="sondurum ic" aria-labelledby="sd"><div><h2 id="sd">Piyasada son durum</h2><dl class="rakamlar"><div><dt>${ayAd(tam)} PTF ortalaması</dt><dd>${n(P[tam].a)} <small>TL/MWh</small></dd></div>${g?`<div><dt>${ayAd(g)} gerçekleşen YEKDEM</dt><dd>${n(G[g])} <small>TL/MWh</small></dd></div>`:''}</dl>
+<div class="aylar" role="img" aria-label="Son ${ay.length} ayın PTF ortalamaları">${ay.map(a=>`<div${P[a].kismi?' class="kismi"':a===tam?' class="son"':''} title="${ayAd(a)}: ${n(P[a].a)} TL/MWh${P[a].kismi?', kesinleşmedi':''}"><i style="height:${Math.round(P[a].a/enb*100)}px"></i>${AY[+a.slice(5)-1].slice(0,3)}</div>`).join('')}</div><p class="aciknot">Aylık PTF ortalaması.${ay.some(a=>P[a].kismi)?' Taralı ay henüz kesinleşmedi.':''}</p></div>
+<div><h2>Sektörden haberler</h2><div class="sonhaber">${v.haberler.slice(0,3).map(h=>`<a href="${k(h.url)}" target="_blank" rel="noopener">${k(h.baslik)}<small>${k(h.kaynak)}, ${gun(h.tarih)}</small></a>`).join('')}</div><a class="tumu" href="piyasa.html">Tüm fiyatlar ve haberler</a></div></section>`}
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const kok=new URL('..',import.meta.url),f=new URL('piyasa.html',kok),h=fs.readFileSync(f,'utf8'),v=JSON.parse(fs.readFileSync(new URL('piyasa.json',kok))),u=ust(v);
  const y=h.replace(/<!--veri-->[\s\S]*<!--\/veri-->/,()=>`<!--veri-->${icerik(v)}<!--/veri-->`)
   .replace(/<title>[^<]*/,()=>'<title>'+u.baslik).replace(/(property="og:title" content=")[^"]*/,(_,a)=>a+u.baslik).replace(/((?:name="description"|property="og:description") content=")[^"]*/g,(_,a)=>a+u.aciklama);
  if(!y.includes('<!--/veri-->'))throw new Error('İşaretli bölüm bulunamadı');
  fs.writeFileSync(f,y);
+ const i=new URL('index.html',kok),e=fs.readFileSync(i,'utf8');if(!e.includes('<!--/ozet-->'))throw new Error('Ana sayfada işaretli bölüm bulunamadı');
+ fs.writeFileSync(i,e.replace(/<!--ozet-->[\s\S]*<!--\/ozet-->/,()=>`<!--ozet-->${ozet(v)}<!--/ozet-->`));
  const s=new URL('sitemap.xml',kok);fs.writeFileSync(s,fs.readFileSync(s,'utf8').replace(/(piyasa\.html<\/loc><lastmod>)[^<]*/,(_,a)=>a+v.guncel))}
