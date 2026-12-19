@@ -1,0 +1,66 @@
+"""piyasa.json dosyasını günceller: yeni ayın PTF ortalaması (EPİAŞ aylık raporu) ve sektör haberi başlıkları."""
+import datetime as dt, email.utils, io, json, pathlib, re, sys, urllib.error, urllib.request
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
+import pypdf
+
+DOSYA = pathlib.Path(__file__).resolve().parent.parent / 'piyasa.json'
+AYLAR = 'Ocak Subat Mart Nisan Mayis Haziran Temmuz Agustos Eylul Ekim Kasim Aralik'.split()
+AKISLAR = [('Enerji Günlüğü', 'https://www.enerjigunlugu.net/rss'), ('Yeşil Ekonomi', 'https://yesilekonomi.com/feed/'), ('Yeşil Haber', 'https://yesilhaber.net/feed/')]
+ILGILI = re.compile(r"EPDK|EPİAŞ|TEİAŞ|YEKDEM|YEKA|lisanssız|mahsuplaş|serbest tüketici|elektrik (fiyat|tarife|piyasa|fatura|üretim|tüketim)|enerji (verimliliğ|desteğ)|\bVAP\b|SKDM|emisyon faktör|karbon (fiyat|vergi|piyasa)|\bETS\b|depolamalı|\bGES\b|çatı", re.I)
+DISLA = re.compile(r"spot elektrik|petrol|motorin|akaryakıt|boru hat|opet|akpet|tpao|doğal ?gaz|lng|nükleer|cezaevi|foto galeri|atadı|genel müdür|\bABD|almanya|avrupa|britanya|ingiltere|hindistan|mısır|romanya|macaristan|norveç|ırak|masdar|çin\b|italya|ispanya|fransa|ukrayna|suudi", re.I)
+
+def indir(url):
+    r = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (veri guncelleyici)'})
+    with urllib.request.urlopen(r, timeout=60) as y: return y.read()
+
+def sonraki(y, a): return (y + a // 12, a % 12 + 1)
+def sayi(x): return float(x.replace('.', '').replace(',', '.'))
+
+def ptf_oku(pdf, y, a):
+    t = '\n'.join(s.extract_text() for s in pypdf.PdfReader(io.BytesIO(pdf)).pages)
+    ad = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][a-1]
+    if f'{ad} {y}' not in t: raise ValueError(f'Rapor {ad} {y} dönemine ait görünmüyor')
+    d = {'a': sayi(re.search(r'aritmetik\s+ortalama\s+PTF\s+([\d.,]+\d)', t)[1]), 'w': sayi(re.search(r'Ağırlıklı Ortalama PTF\s+([\d.,]+\d)', t)[1])}
+    if not all(0 < x < 20000 for x in d.values()) or not 0.4 < d['a'] / d['w'] < 1.3: raise ValueError(f'Beklenmeyen PTF: {d}')
+    return d
+
+def ptf(v, bugun):
+    y, a = map(int, max(v['ptf']).split('-')); y, a = sonraki(y, a)
+    while (y, a) < (bugun.year, bugun.month):
+        for k in (sonraki(y, a), sonraki(*sonraki(y, a))):
+            try: pdf = indir(f'https://www.epias.com.tr/wp-content/uploads/{k[0]}/{k[1]:02}/{AYLAR[a-1]}-{y}-Elektrik-Piyasalari-Raporu.pdf'); break
+            except urllib.error.HTTPError as h:
+                if h.code != 404: raise
+        else: return (y, a)  # rapor henüz yok
+        v['ptf'][f'{y}-{a:02}'] = ptf_oku(pdf, y, a); y, a = sonraki(y, a)
+
+def haberler(v):
+    tum = {h['url']: h for h in v['haberler']}
+    for ad, url in AKISLAR:
+        try: kok = ET.fromstring(indir(url).strip())
+        except Exception as h: print('Akış okunamadı:', ad, h); continue
+        for i in kok.iter('item'):
+            b, l = ' '.join((i.findtext('title') or '').split()), (i.findtext('link') or '').strip()
+            if not b or len(b) > 200 or not ILGILI.search(b) or DISLA.search(b): continue
+            if urlparse(l).scheme != 'https' or urlparse(l).hostname != urlparse(url).hostname: continue
+            tum[l] = {'baslik': b, 'url': l, 'kaynak': ad, 'tarih': email.utils.parsedate_to_datetime(i.findtext('pubDate')).astimezone(dt.timezone(dt.timedelta(hours=3))).date().isoformat()}
+    sayac, sec = {}, []
+    for h in sorted(tum.values(), key=lambda h: h['tarih'], reverse=True):
+        sayac[h['kaynak']] = sayac.get(h['kaynak'], 0) + 1
+        if sayac[h['kaynak']] <= 5: sec.append(h)
+    v['haberler'] = sec[:12]
+
+if __name__ == '__main__':
+    v = json.loads(DOSYA.read_text()); once = json.dumps(v)
+    bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
+    haberler(v); hata = None
+    try: eksik = ptf(v, bugun)
+    except Exception as h: eksik, hata = None, h
+    if json.dumps(v) != once: v['guncel'] = bugun.isoformat(); DOSYA.write_text(json.dumps(v, ensure_ascii=False, indent=1))
+    print('Son PTF ayı:', max(v['ptf']), '| haber:', len(v['haberler']))
+    # Dosya yazıldıktan sonra uyar: iş akışı hata verir, GitHub e-posta gönderir.
+    if hata: print('PTF okunamadı:', hata)
+    if eksik and (bugun - dt.date(*sonraki(*eksik), 1)).days > 15: hata = f'{eksik} raporu hâlâ bulunamadı'; print(hata)
+    if not any(f'{bugun.year}-{bugun.month:02}' in k['deger'] for k in v['yekdemTahmin']) and bugun.day > 5: hata = 'Bu ay için EPDK YEKDEM tahmini girilmemiş'; print(hata)
+    pathlib.Path('/tmp/uyari').write_text(str(hata or ''))

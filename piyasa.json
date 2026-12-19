@@ -1,0 +1,222 @@
+{
+ "guncel": "2026-12-19",
+ "ptf": {
+  "2025-01": {
+   "a": 2508.8,
+   "w": 2537.99
+  },
+  "2025-02": {
+   "a": 2478.28,
+   "w": 2506.77
+  },
+  "2025-03": {
+   "a": 2183.83,
+   "w": 2207.18
+  },
+  "2025-04": {
+   "a": 2452.67,
+   "w": 2489.25
+  },
+  "2025-05": {
+   "a": 2458.15,
+   "w": 2474.98
+  },
+  "2025-06": {
+   "a": 2202.23,
+   "w": 2240.61
+  },
+  "2025-07": {
+   "a": 2965.16,
+   "w": 2981.73
+  },
+  "2025-08": {
+   "a": 2939.24,
+   "w": 2952.26
+  },
+  "2025-09": {
+   "a": 2729.02,
+   "w": 2765.58
+  },
+  "2025-10": {
+   "a": 2739.5,
+   "w": 2764.54
+  },
+  "2025-11": {
+   "a": 2784.1,
+   "w": 2814.97
+  },
+  "2025-12": {
+   "a": 2973.04,
+   "w": 3005.44
+  },
+  "2026-01": {
+   "a": 2894.92,
+   "w": 2929.4
+  },
+  "2026-02": {
+   "a": 2078.2,
+   "w": 2141.92
+  },
+  "2026-03": {
+   "a": 1620.32,
+   "w": 1726.85
+  },
+  "2026-04": {
+   "a": 921.06,
+   "w": 1068.43
+  },
+  "2026-05": {
+   "a": 590.9,
+   "w": 795.7
+  },
+  "2026-06": {
+   "a": 1240.16,
+   "w": 1341.78
+  },
+  "2026-07": {
+   "a": 2699.61,
+   "w": 2753.01
+  },
+  "2026-08": {
+   "a": 2907.81,
+   "w": 2979.77
+  },
+  "2026-09": {
+   "a": 2742.43,
+   "w": 2821.8
+  },
+  "2026-10": {
+   "a": 2925.47,
+   "w": 3020.25
+  },
+  "2026-11": {
+   "a": 2850.88,
+   "w": 2952.1
+  }
+ },
+ "yekdemTahmin": [
+  {
+   "tarih": "2025-12-30",
+   "karar": "25 Aralık 2025 tarihli ve 14173 sayılı Kurul kararı",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2025/12/20251230-18.pdf",
+   "deger": {
+    "2026-01": 274.89,
+    "2026-02": 201.41,
+    "2026-03": 460.88,
+    "2026-04": 441.29,
+    "2026-05": 563.78,
+    "2026-06": 617.89,
+    "2026-07": 292.21,
+    "2026-08": 302.65,
+    "2026-09": 395.98,
+    "2026-10": 416.69,
+    "2026-11": 374.19,
+    "2026-12": 281.23
+   }
+  },
+  {
+   "tarih": "2026-04-04",
+   "karar": "2 Nisan 2026 tarihli ve 14460 sayılı Kurul kararı",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/04/20260404-4.pdf",
+   "deger": {
+    "2026-04": 574.54,
+    "2026-05": 602.51,
+    "2026-06": 580.99,
+    "2026-07": 189.15,
+    "2026-08": 213.89,
+    "2026-09": 330.66,
+    "2026-10": 332.82,
+    "2026-11": 302.57,
+    "2026-12": 224.02
+   }
+  },
+  {
+   "tarih": "2026-07-04",
+   "karar": "2 Temmuz 2026 tarihli ve 14718 sayılı Kurul kararı",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/07/20260704-22.pdf",
+   "deger": {
+    "2026-07": 423.99,
+    "2026-08": 450.45,
+    "2026-09": 581.14,
+    "2026-10": 526.39,
+    "2026-11": 488.86,
+    "2026-12": 393.75
+   }
+  }
+ ],
+ "yekdemGerceklesen": {},
+ "haberler": [
+  {
+   "baslik": "Enerji verimliliği desteklerinde 2027 yılı üst limitleri belli oldu",
+   "url": "https://www.enerjigunlugu.net/enerji-verimliligi-desteklerinde-2027-yili-ust-limitleri-belli-oldu-71055h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-19"
+  },
+  {
+   "baslik": "Çivril ve Bekilli-2 Depolamalı GES imar planları 15 gün süreyle askıya çıktı",
+   "url": "https://yesilhaber.net/civril-bekilli-2-depolamali-ges-imar-planlari/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-19"
+  },
+  {
+   "baslik": "2027 VAP desteğinde yatırımın 5 milyon TL’yi aşması gerekiyor",
+   "url": "https://yesilhaber.net/2027-vap-destegi-yatirim-esigi/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-19"
+  },
+  {
+   "baslik": "Esan Eczacıbaşı’dan Aksaray’da 50 MW’lık GES",
+   "url": "https://www.enerjigunlugu.net/esan-eczacibasidan-aksarayda-50-mwlik-ges-71043h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-18"
+  },
+  {
+   "baslik": "Bayraktar: 2027 enerji desteği 605 milyar lira olarak belirlendi",
+   "url": "https://www.enerjigunlugu.net/bayraktar-2027-enerji-destegi-605-milyar-lira-olarak-belirlendi-71032h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-18"
+  },
+  {
+   "baslik": "Türk Altın üç GES’i devraldı: Yüzde 78 tahmini nasıl hesaplandı?",
+   "url": "https://yesilhaber.net/turk-altin-baskale-ges-devri/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-18"
+  },
+  {
+   "baslik": "Ofis Yem’in Sungurlu GES’i üretime geçti: 4,4 milyon kWh öngörüsü",
+   "url": "https://yesilhaber.net/ofis-yem-sungurlu-ges-uretim/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-18"
+  },
+  {
+   "baslik": "GÜNDER, çatı tipi lisanslı GES modeli önerdi",
+   "url": "https://www.enerjigunlugu.net/gunder-cati-tipi-lisansli-ges-modeli-onerdi-71031h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-17"
+  },
+  {
+   "baslik": "Sungurlu'da güneşten elektrik üretimi başladı",
+   "url": "https://www.enerjigunlugu.net/sungurluda-gunesten-elektrik-uretimi-basladi-71024h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-17"
+  },
+  {
+   "baslik": "Cumhurbaşkanlığı yeni bir GES yatırımı yapacak",
+   "url": "https://yesilekonomi.com/cumhurbaskanligi-yeni-bir-ges-yatirimi-yapacak/",
+   "kaynak": "Yeşil Ekonomi",
+   "tarih": "2026-12-15"
+  },
+  {
+   "baslik": "Sekiz GES projesi 38 milyon Avro hibe sağlayacak",
+   "url": "https://yesilekonomi.com/sekiz-ges-projesi-38-milyon-avro-hibe-saglayacak/",
+   "kaynak": "Yeşil Ekonomi",
+   "tarih": "2026-12-15"
+  },
+  {
+   "baslik": "Elmadağ-1 depolamalı GES geçici kabulü yapıldı",
+   "url": "https://yesilekonomi.com/elmadag-1-depolamali-ges-gecici-kabulu-yapildi/",
+   "kaynak": "Yeşil Ekonomi",
+   "tarih": "2026-12-14"
+  }
+ ]
+}
