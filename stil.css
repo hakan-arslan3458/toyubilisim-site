@@ -94,3 +94,32 @@ details p{padding:0 60px 24px 0;color:var(--soluk)}
 .iletisim dt{color:var(--soluk)}.iletisim dd{font-size:22px;font-weight:600}
 .eksik{background:#ffe3dc;color:#8a1f06;padding:2px 8px;font-size:17px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* başvuru formu */
+.basvuru{display:grid;grid-template-columns:1.7fr 1fr;gap:88px;align-items:start}
+.basvuru h2{font-size:32px;margin-bottom:28px}
+form .ikili{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+.alan{display:block;font-weight:600;font-size:16px}
+.alan small,.birak small{font-weight:400;color:var(--soluk);font-size:15px}
+.alan input,.alan textarea{display:block;width:100%;margin-top:6px;font:400 17px/1.45 "DM Sans",Arial,sans-serif;color:var(--murekkep);padding:12px 14px;border:1px solid #7b8ba0;border-radius:4px;background:#fff}
+.alan textarea{min-height:150px;resize:vertical}
+fieldset{border:0;margin:30px 0 0;padding:0}legend{font-weight:600;font-size:16px;padding:0;margin-bottom:10px}
+.kutu{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.45;cursor:pointer}
+.kutu input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--murekkep)}
+.konular{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.teklif{margin:26px 0 30px;padding:18px 20px;background:var(--panel);border-radius:4px;font-weight:600}
+.dosyalar{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:30px}
+.birak{border:2px dashed #7b8ba0;border-radius:4px;padding:20px}.birak.ustunde{border-color:var(--gunes);background:#fff4ea}
+.birak strong{display:block;font-size:17px}.birak small{display:block;margin:4px 0 14px;line-height:1.45}
+.sec{display:inline-block;position:relative;border:2px solid var(--murekkep);border-radius:4px;padding:8px 16px;font-size:16px;font-weight:600;cursor:pointer}.sec:hover{background:var(--panel)}
+.sec input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}.sec:focus-within{outline:3px solid #0b63ce;outline-offset:3px}
+.birak li{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:8px 0;border-top:1px solid var(--cizgi)}.birak ul:not(:empty){margin-top:14px}
+.birak li span{overflow-wrap:anywhere}.birak li button{border:0;background:none;font:600 15px "DM Sans",Arial,sans-serif;color:var(--murekkep);text-decoration:underline;cursor:pointer;padding:0}
+.bilgi{font-size:16px;color:var(--soluk);margin:22px 0}
+button.dugme{border:0;font-family:"DM Sans",Arial,sans-serif;cursor:pointer}button.dugme:disabled{background:#5b6f8a;cursor:default}
+.durum{margin-top:16px;font-size:16px;min-height:1.6em}.durum.hata{color:#a82400;font-weight:600}
+.tuzak{position:absolute;left:-9999px}
+#gonderildi{background:var(--panel);padding:36px 38px;border-radius:4px}#gonderildi p{margin-top:12px}
+.yan dl>div{padding:16px 0;border-top:1px solid var(--cizgi)}.yan dt{color:var(--soluk);font-size:16px}.yan dd{font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.yan h2{font-size:23px;margin-bottom:16px}
+.metin{max-width:820px}.metin h2{font-size:26px;margin:40px 0 12px}.metin p+p{margin-top:14px}.metin li{padding:4px 0 4px 20px;position:relative}.metin li::before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gunes)}
+[hidden]{display:none!important}
