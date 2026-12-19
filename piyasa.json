@@ -88,6 +88,10 @@
   "2026-10": {
    "a": 2925.47,
    "w": 3020.25
+  },
+  "2026-11": {
+   "a": 2850.88,
+   "w": 2952.1
   }
  },
  "yekdemTahmin": [
@@ -152,6 +156,12 @@
    "baslik": "2027 VAP desteğinde yatırımın 5 milyon TL’yi aşması gerekiyor",
    "url": "https://yesilhaber.net/2027-vap-destegi-yatirim-esigi/",
    "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-19"
+  },
+  {
+   "baslik": "Enerji verimliliği desteklerinde 2027 yılı üst limitleri belli oldu",
+   "url": "https://www.enerjigunlugu.net/enerji-verimliligi-desteklerinde-2027-yili-ust-limitleri-belli-oldu-71055h.htm",
+   "kaynak": "Enerji Günlüğü",
    "tarih": "2026-12-19"
   },
   {
