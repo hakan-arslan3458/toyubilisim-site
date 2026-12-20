@@ -3,7 +3,8 @@ on:
   schedule:
     - cron: '20 5 * * *' # eksik veri varsa uyarı da gönderir
     - cron: '7,37 * * * *' # haberler, PTF raporu ve panel
-  workflow_dispatch:
+  workflow_dispatch: # yönetici paneli kaydedince ve saat başı buradan başlatır
+    inputs: {sessiz: {type: boolean, default: false, description: Geçici kesintide uyarı gönderme}}
 permissions: {contents: write, pages: write}
 concurrency: veri
 jobs:
@@ -16,7 +17,7 @@ jobs:
       - run: python arac/guncelle.py && node arac/piyasa.mjs
         env:
           PANEL_ADRESI: https://script.google.com/macros/s/AKfycbwBOizAIAJm88O3x7ExQ88LOWs9Gdz9AMBTkivURmiq00ZyAbxcrpVj3ZraFbCJES5c/exec
-          SESSIZ: ${{ github.event.schedule == '7,37 * * * *' }}
+          SESSIZ: ${{ inputs.sessiz || github.event.schedule == '7,37 * * * *' }}
       - name: Yayınla
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
