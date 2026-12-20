@@ -230,8 +230,8 @@
    "tarih": "2026-12-15"
   },
   {
-   "baslik": "Sekiz GES projesi 38 milyon Avro hibe sağlayacak",
-   "url": "https://yesilekonomi.com/sekiz-ges-projesi-38-milyon-avro-hibe-saglayacak/",
+   "baslik": "Urla RES’in kapasite artış yatırımı tamamlandı",
+   "url": "https://yesilekonomi.com/urla-res-projesinin-kapasite-artis-yatirimi-tamamlandi/",
    "kaynak": "Yeşil Ekonomi",
    "tarih": "2026-12-15"
   }
@@ -349,7 +349,11 @@
  ],
  "haberPanel": {
   "ekle": [],
-  "gizle": []
+  "gizle": [
+   {
+    "url": "https://yesilekonomi.com/sekiz-ges-projesi-38-milyon-avro-hibe-saglayacak/"
+   }
+  ]
  },
  "haberKontrol": "2026-12-20"
 }
