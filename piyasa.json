@@ -1,5 +1,5 @@
 {
- "guncel": "2026-12-19",
+ "guncel": "2026-12-20",
  "ptf": {
   "2025-01": {
    "a": 2508.8,
@@ -182,6 +182,12 @@
    "tarih": "2026-12-19"
   },
   {
+   "baslik": "Toplayıcı ödemelerinde kapasite ve aktivasyon bedeli toplanacak",
+   "url": "https://www.enerjigunlugu.net/toplayici-odemelerinde-kapasite-ve-aktivasyon-bedeli-toplanacak-71044h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-19"
+  },
+  {
    "baslik": "Esan Eczacıbaşı’dan Aksaray’da 50 MW’lık GES",
    "url": "https://www.enerjigunlugu.net/esan-eczacibasidan-aksarayda-50-mwlik-ges-71043h.htm",
    "kaynak": "Enerji Günlüğü",
@@ -212,12 +218,6 @@
    "tarih": "2026-12-17"
   },
   {
-   "baslik": "Sungurlu'da güneşten elektrik üretimi başladı",
-   "url": "https://www.enerjigunlugu.net/sungurluda-gunesten-elektrik-uretimi-basladi-71024h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-17"
-  },
-  {
    "baslik": "Cumhurbaşkanlığı yeni bir GES yatırımı yapacak",
    "url": "https://yesilekonomi.com/cumhurbaskanligi-yeni-bir-ges-yatirimi-yapacak/",
    "kaynak": "Yeşil Ekonomi",
@@ -230,10 +230,10 @@
    "tarih": "2026-12-15"
   },
   {
-   "baslik": "Elmadağ-1 depolamalı GES geçici kabulü yapıldı",
-   "url": "https://yesilekonomi.com/elmadag-1-depolamali-ges-gecici-kabulu-yapildi/",
+   "baslik": "Urla RES’in kapasite artış yatırımı tamamlandı",
+   "url": "https://yesilekonomi.com/urla-res-projesinin-kapasite-artis-yatirimi-tamamlandi/",
    "kaynak": "Yeşil Ekonomi",
-   "tarih": "2026-12-14"
+   "tarih": "2026-12-15"
   }
  ],
  "yekdemTahminElle": {},
@@ -253,6 +253,12 @@
   {
    "baslik": "Enerji verimliliği desteklerinde 2027 yılı üst limitleri belli oldu",
    "url": "https://www.enerjigunlugu.net/enerji-verimliligi-desteklerinde-2027-yili-ust-limitleri-belli-oldu-71055h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-19"
+  },
+  {
+   "baslik": "Toplayıcı ödemelerinde kapasite ve aktivasyon bedeli toplanacak",
+   "url": "https://www.enerjigunlugu.net/toplayici-odemelerinde-kapasite-ve-aktivasyon-bedeli-toplanacak-71044h.htm",
    "kaynak": "Enerji Günlüğü",
    "tarih": "2026-12-19"
   },
@@ -311,6 +317,12 @@
    "tarih": "2026-12-15"
   },
   {
+   "baslik": "Urla RES’in kapasite artış yatırımı tamamlandı",
+   "url": "https://yesilekonomi.com/urla-res-projesinin-kapasite-artis-yatirimi-tamamlandi/",
+   "kaynak": "Yeşil Ekonomi",
+   "tarih": "2026-12-15"
+  },
+  {
    "baslik": "Elmadağ-1 depolamalı GES geçici kabulü yapıldı",
    "url": "https://yesilekonomi.com/elmadag-1-depolamali-ges-gecici-kabulu-yapildi/",
    "kaynak": "Yeşil Ekonomi",
@@ -332,5 +344,6 @@
  "haberPanel": {
   "ekle": [],
   "gizle": []
- }
+ },
+ "haberKontrol": "2026-12-20"
 }
