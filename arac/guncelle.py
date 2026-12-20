@@ -7,8 +7,8 @@ import pypdf
 DOSYA = pathlib.Path(__file__).resolve().parent.parent / 'piyasa.json'
 AYLAR = 'Ocak Subat Mart Nisan Mayis Haziran Temmuz Agustos Eylul Ekim Kasim Aralik'.split()
 AKISLAR = [('Enerji Günlüğü', 'https://www.enerjigunlugu.net/rss'), ('Yeşil Ekonomi', 'https://yesilekonomi.com/feed/'), ('Yeşil Haber', 'https://yesilhaber.net/feed/')]
-ILGILI = re.compile(r"EPDK|EPİAŞ|TEİAŞ|YEKDEM|YEKA|lisanssız|mahsuplaş|serbest tüketici|elektrik (fiyat|tarife|piyasa|fatura|üretim|tüketim)|enerji (verimliliğ|desteğ)|\bVAP\b|SKDM|emisyon faktör|karbon (fiyat|vergi|piyasa)|\bETS\b|depolamalı|\bGES\b|çatı", re.I)
-DISLA = re.compile(r"spot elektrik|petrol|motorin|akaryakıt|boru hat|opet|akpet|tpao|doğal ?gaz|lng|nükleer|cezaevi|foto galeri|atadı|genel müdür|\bABD|almanya|avrupa|britanya|ingiltere|hindistan|mısır|romanya|macaristan|norveç|ırak|masdar|çin\b|italya|ispanya|fransa|ukrayna|suudi", re.I)
+ILGILI = re.compile(r"EPDK|EPİAŞ|TEİAŞ|YEKDEM|YEKA|lisanssız|mahsuplaş|serbest tüketici|elektrik (fiyat|tarife|piyasa|fatura|üretim|tüketim)|enerji (verimliliğ|desteğ)|\bVAP\b|SKDM|emisyon faktör|karbon (fiyat|vergi|piyasa)|\bETS\b|depolamalı|\bGES\b|\bRES\b|\bHES\b|toplayıcı|talep toplama|dengeleme|kapasite mekanizma|elektrik (şebeke|dağıtım|iletim|ticaret)|(güneş|rüzg[aâ]r) enerji|şarj istasyon|çatı", re.I)
+DISLA = re.compile(r"spot elektrik|petrol|motorin|akaryakıt|boru hat|opet|akpet|tpao|doğal ?gaz|lng|nükleer|cezaevi|foto galeri|atadı|genel müdür|\bABD|almanya|avrupa|britanya|ingiltere|hindistan|mısır|romanya|macaristan|norveç|ırak|masdar|çin\b|italya|ispanya|fransa|ukrayna|suudi|yunanistan|bulgaristan|polonya|litvanya|portekiz|nijerya|özbekistan|azerbaycan|avustralya|japonya|brezilya|\bAB\b", re.I)
 
 def indir(url):
     r = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (veri guncelleyici)'})
@@ -35,17 +35,21 @@ def ptf(v, bugun):
         else: return (y, a)  # rapor henüz yok
         v['ptf'][f'{y}-{a:02}'] = ptf_oku(pdf, y, a); y, a = sonraki(y, a)
 
-def haberler(v):
+def haberler(v, bugun):
+    okunan = 0
     tum = {h['url']: h for h in v.get('haberOto', v['haberler'])}
     for ad, url in AKISLAR:
         try: kok = ET.fromstring(indir(url).strip())
         except Exception as h: print('Akış okunamadı:', ad, h); continue
+        okunan += 1
         for i in kok.iter('item'):
             b, l = ' '.join((i.findtext('title') or '').split()), (i.findtext('link') or '').strip()
             if not b or len(b) > 200 or not ILGILI.search(b) or DISLA.search(b): continue
             if urlparse(l).scheme != 'https' or urlparse(l).hostname != urlparse(url).hostname: continue
             tum[l] = {'baslik': b, 'url': l, 'kaynak': ad, 'tarih': email.utils.parsedate_to_datetime(i.findtext('pubDate')).astimezone(dt.timezone(dt.timedelta(hours=3))).date().isoformat()}
     v['haberOto'] = sorted(tum.values(), key=lambda h: h['tarih'], reverse=True)[:40]
+    if not okunan: raise ValueError('Haber akışlarının hiçbiri okunamadı')
+    v['haberKontrol'] = bugun.isoformat()
 
 def haber_sec(v, bugun):
     """Sitede görünen 12 haber: panelden eklenenler (30 gün) ve gizlenmemiş otomatik haberler."""
@@ -92,20 +96,22 @@ def panel_oku():
 if __name__ == '__main__':
     v = json.loads(DOSYA.read_text()); once = json.dumps(v)
     bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
-    hata = eksik = None; tam = os.environ.get('YALNIZ_PANEL') != 'true'
-    if tam:
-        haberler(v)
-        try: eksik = ptf(v, bugun)
-        except Exception as h: hata = h
+    # Her çalışma haber, PTF ve paneli yeniler; SESSIZ çalışmalar geçici kesintide uyarı göndermez.
+    hata = eksik = None; tam = os.environ.get('SESSIZ') != 'true'
+    try: haberler(v, bugun)
+    except Exception as h: hata = h
+    try: eksik = ptf(v, bugun)
+    except Exception as h: hata = h
     try: yeni = json.loads(json.dumps(v)); panel(yeni, panel_oku(), bugun); v = yeni
-    except Exception as h:
-        print('Panel okunamadı:', h)
-        if tam: hata = hata or h  # geçici kesintide her saat uyarma, sabahki çalışmada uyar
+    except Exception as h: hata = hata or h
     haber_sec(v, bugun)
-    if json.dumps(v) != once: v['guncel'] = bugun.isoformat(); DOSYA.write_text(json.dumps(v, ensure_ascii=False, indent=1))
+    kontrolsuz = lambda x: json.dumps({a: b for a, b in x.items() if a != 'haberKontrol'})
+    if kontrolsuz(v) != kontrolsuz(json.loads(once)): v['guncel'] = bugun.isoformat()
+    if json.dumps(v) != once: DOSYA.write_text(json.dumps(v, ensure_ascii=False, indent=1))
     print('Son PTF ayı:', max(v['ptf']), '| haber:', len(v['haberler']))
     # Dosya yazıldıktan sonra uyar: iş akışı hata verir, GitHub e-posta gönderir.
     if hata: print('Uyarı:', hata)
-    if eksik and (bugun - dt.date(*sonraki(*eksik), 1)).days > 15: hata = f'{eksik} raporu hâlâ bulunamadı'; print(hata)
+    if not tam: hata = None
+    if tam and eksik and (bugun - dt.date(*sonraki(*eksik), 1)).days > 15: hata = f'{eksik} raporu hâlâ bulunamadı'; print(hata)
     if tam and not v.get('yekdemTahminElle', {}).get(f'{bugun.year}-{bugun.month:02}') and not any(f'{bugun.year}-{bugun.month:02}' in k['deger'] for k in v['yekdemTahmin']) and bugun.day > 5: hata = 'Bu ay için EPDK YEKDEM tahmini girilmemiş'; print(hata)
     pathlib.Path('/tmp/uyari').write_text(str(hata or ''))
