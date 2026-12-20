@@ -164,6 +164,12 @@
  },
  "haberler": [
   {
+   "baslik": "Elektrik fiyatı sıfıra düşerse ne olur? Jonava ile YEKA 2026 arasındaki fark",
+   "url": "https://yesilhaber.net/yeka-2026-jonava-elektrik-fiyat-riski/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-20"
+  },
+  {
    "baslik": "Çivril ve Bekilli-2 Depolamalı GES imar planları 15 gün süreyle askıya çıktı",
    "url": "https://yesilhaber.net/civril-bekilli-2-depolamali-ges-imar-planlari/",
    "kaynak": "Yeşil Haber",
@@ -228,16 +234,16 @@
    "url": "https://yesilekonomi.com/sekiz-ges-projesi-38-milyon-avro-hibe-saglayacak/",
    "kaynak": "Yeşil Ekonomi",
    "tarih": "2026-12-15"
-  },
-  {
-   "baslik": "Urla RES’in kapasite artış yatırımı tamamlandı",
-   "url": "https://yesilekonomi.com/urla-res-projesinin-kapasite-artis-yatirimi-tamamlandi/",
-   "kaynak": "Yeşil Ekonomi",
-   "tarih": "2026-12-15"
   }
  ],
  "yekdemTahminElle": {},
  "haberOto": [
+  {
+   "baslik": "Elektrik fiyatı sıfıra düşerse ne olur? Jonava ile YEKA 2026 arasındaki fark",
+   "url": "https://yesilhaber.net/yeka-2026-jonava-elektrik-fiyat-riski/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-20"
+  },
   {
    "baslik": "Çivril ve Bekilli-2 Depolamalı GES imar planları 15 gün süreyle askıya çıktı",
    "url": "https://yesilhaber.net/civril-bekilli-2-depolamali-ges-imar-planlari/",
