@@ -15,15 +15,15 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 .atla{position:absolute;left:-9999px}.atla:focus{left:16px;top:16px;background:#fff;padding:10px 16px;z-index:9}
 .ic{padding-inline:var(--kenar)}
 .turuncu{background:var(--gunes)}
-.ust{display:flex;align-items:center;gap:36px;height:136px}
+.ust{display:flex;align-items:center;gap:28px;height:136px}
 .marka{margin-right:auto;line-height:0}.marka img{width:270px;height:auto}
-.ust nav{display:flex;gap:30px}
-.ust nav a{text-decoration:none;font-size:16px;font-weight:550;padding:8px 0;border-bottom:2px solid transparent}
+.ust nav{display:flex;gap:20px}
+.ust nav a{white-space:nowrap;text-decoration:none;font-size:16px;font-weight:550;padding:8px 0;border-bottom:2px solid transparent}
 .ust nav a:hover,.ust nav a[aria-current]{border-color:currentColor}
 .dugme{display:inline-block;background:var(--murekkep);color:#fff;text-decoration:none;font-weight:650;font-size:17px;padding:14px 24px;border-radius:4px;transition:background .15s}
 .dugme:hover{background:#1d4a7e}
 .koyu .dugme{background:var(--gunes);color:var(--murekkep)}.koyu .dugme:hover{background:#ff8f33}
-.ust .dugme{font-size:16px;padding:10px 18px}
+.ust .dugme{white-space:nowrap;font-size:16px;padding:10px 18px}
 /* bölümler */
 .bolum{padding-block:112px}
 .bas{max-width:820px;margin-bottom:52px}.bas p{margin-top:18px;font-size:20px;color:var(--soluk)}
@@ -99,7 +99,7 @@ button.dugme{border:0;font-family:"DM Sans",Arial,sans-serif;cursor:pointer}butt
 .piyasa table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.piyasa th,.piyasa td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--cizgi)}.piyasa th:first-child{text-align:left;padding-left:0;white-space:nowrap}.piyasa thead th{font-size:15px;line-height:1.35;vertical-align:bottom;border-bottom:2px solid var(--murekkep)}.piyasa tbody th{font-weight:600}.piyasa td+td+td{color:var(--soluk)}.piyasa td:nth-child(5),.piyasa td:nth-child(6){color:inherit}
 .piyasa section:last-of-type table{font-size:16px}.piyasa section:last-of-type td{color:inherit}.yok{color:#8593a6}
 .dip{margin-top:16px;font-size:15px;color:var(--soluk);max-width:980px}
-.haberler{border-top:1px solid var(--cizgi)}.haberler ul{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}.haberler li a{display:block;padding:20px 0;border-top:1px solid var(--cizgi);text-decoration:none;height:100%}.haberler li span{display:block;font-size:15px;color:var(--soluk)}.haberler li b{font-weight:650;font-size:19px;line-height:1.4}.haberler li a:hover b{text-decoration:underline}
+.haberler ul{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}.haberler li a{display:block;padding:20px 0;border-top:1px solid var(--cizgi);text-decoration:none;height:100%}.haberler li span{display:block;font-size:15px;color:var(--soluk)}.haberler li b{font-weight:650;font-size:19px;line-height:1.4}.haberler li a:hover b{text-decoration:underline}
 /* fatura kalemleri */
 .fatura table{width:100%;border-collapse:collapse}.fatura th,.fatura td{text-align:left;padding:14px 24px 14px 0;border-bottom:1px solid var(--cizgi)}.fatura thead th{font-size:16px;border-bottom:2px solid var(--murekkep)}.fatura tbody th{font-weight:650;width:30%}.fatura td{color:var(--soluk)}
 .fatura section{display:grid;grid-template-columns:30% 1fr;margin-top:88px;scroll-margin-top:32px}.fatura section>div:first-child p{color:var(--soluk);margin-top:10px;padding-right:48px;line-height:1.45}

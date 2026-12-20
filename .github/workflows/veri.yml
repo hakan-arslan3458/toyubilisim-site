@@ -1,8 +1,8 @@
 name: Piyasa verilerini güncelle
 on:
   schedule:
-    - cron: '20 5 * * *' # haberler, PTF raporu ve panel
-    - cron: '7,37 * * * *' # yalnızca yönetici paneli
+    - cron: '20 5 * * *' # eksik veri varsa uyarı da gönderir
+    - cron: '7,37 * * * *' # haberler, PTF raporu ve panel
   workflow_dispatch:
 permissions: {contents: write, pages: write}
 concurrency: veri
@@ -16,7 +16,7 @@ jobs:
       - run: python arac/guncelle.py && node arac/piyasa.mjs
         env:
           PANEL_ADRESI: https://script.google.com/macros/s/AKfycbwBOizAIAJm88O3x7ExQ88LOWs9Gdz9AMBTkivURmiq00ZyAbxcrpVj3ZraFbCJES5c/exec
-          YALNIZ_PANEL: ${{ github.event.schedule == '7,37 * * * *' }}
+          SESSIZ: ${{ github.event.schedule == '7,37 * * * *' }}
       - name: Yayınla
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |

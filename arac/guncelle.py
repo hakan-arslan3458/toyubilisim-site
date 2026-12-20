@@ -105,8 +105,8 @@ if __name__ == '__main__':
     try: yeni = json.loads(json.dumps(v)); panel(yeni, panel_oku(), bugun); v = yeni
     except Exception as h: hata = hata or h
     haber_sec(v, bugun)
-    kontrolsuz = lambda x: json.dumps({a: b for a, b in x.items() if a != 'haberKontrol'})
-    if kontrolsuz(v) != kontrolsuz(json.loads(once)): v['guncel'] = bugun.isoformat()
+    fiyat = lambda x: json.dumps({a: b for a, b in x.items() if not a.startswith('haber')})  # 'guncel' fiyat sayfasında görünür
+    if fiyat(v) != fiyat(json.loads(once)): v['guncel'] = bugun.isoformat()
     if json.dumps(v) != once: DOSYA.write_text(json.dumps(v, ensure_ascii=False, indent=1))
     print('Son PTF ayı:', max(v['ptf']), '| haber:', len(v['haberler']))
     # Dosya yazıldıktan sonra uyar: iş akışı hata verir, GitHub e-posta gönderir.

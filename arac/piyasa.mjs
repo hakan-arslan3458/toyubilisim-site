@@ -1,4 +1,4 @@
-// piyasa.json verisinden sayfa içeriğini üretir. Doğrudan çalıştırılırsa piyasa.html ve index.html içindeki işaretli bölümleri yeniler.
+// piyasa.json verisinden sayfa içeriğini üretir. Doğrudan çalıştırılırsa piyasa.html, haberler.html ve index.html içindeki işaretli bölümleri yeniler.
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
@@ -8,7 +8,7 @@ const ayAd=a=>AY[+a.slice(5)-1]+' '+a.slice(0,4), gun=t=>`${+t.slice(8)} ${AY[+t
 /** Arama sonuçlarında görünen başlık ve açıklama; en son tamamlanan aya göre değişir. */
 export function ust(v){
  const a=Object.keys(v.ptf).filter(a=>!v.ptf[a].kismi).sort().at(-1),g=v.yekdemGerceklesen[a];
- return {baslik:`PTF ve YEKDEM Fiyatları ${ayAd(a)} | Toyu Bilişim`,aciklama:`${ayAd(a)} PTF ortalaması ${n(v.ptf[a].a)} TL/MWh${g!=null?`, gerçekleşen YEKDEM ${n(g)} TL/MWh`:''}. Aylık PTF tablosu, EPDK YEKDEM tahminleri ve elektrik sektöründen haberler.`}}
+ return {baslik:`PTF ve YEKDEM Fiyatları ${ayAd(a)} | Toyu Bilişim`,aciklama:`${ayAd(a)} PTF ortalaması ${n(v.ptf[a].a)} TL/MWh${g!=null?`, gerçekleşen YEKDEM ${n(g)} TL/MWh`:''}. Aylık PTF tablosu ve EPDK YEKDEM tahminleri.`}}
 const veriSeti=v=>`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Dataset',name:'Türkiye aylık PTF ve YEKDEM değerleri',description:'Türkiye elektrik piyasasında aylık ortalama Piyasa Takas Fiyatı (PTF), EPDK YEKDEM birim maliyeti tahminleri ve gerçekleşen YEKDEM birim maliyeti, TL/MWh.',url:'https://www.toyubilisim.com.tr/piyasa.html',inLanguage:'tr',temporalCoverage:Object.keys(v.ptf).sort()[0]+'/..',spatialCoverage:'Türkiye',dateModified:v.guncel,isAccessibleForFree:true,isBasedOn:['https://www.epias.com.tr/','https://www.resmigazete.gov.tr/'],creator:{'@type':'Organization',name:'Toyu Bilişim',url:'https://www.toyubilisim.com.tr/'},distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:'https://www.toyubilisim.com.tr/piyasa.json'}}).replace(/</g,'\\u003c')}</script>`;
 export function icerik(v,bugun=new Date(Date.now()+108e5).toISOString().slice(0,7)){
  const not=a=>a>=bugun?'ay sürüyor':'kesinleşmedi';
@@ -19,7 +19,7 @@ export function icerik(v,bugun=new Date(Date.now()+108e5).toISOString().slice(0,
  const fark=(a,b)=>{const f=(a/b-1)*100;return `${Math.abs(f).toLocaleString('tr-TR',{maximumFractionDigits:1})}`.replace(/^/,'%')+(f<0?' düşük':' yüksek')};
  const tam=y=>Object.keys(P).filter(a=>a.startsWith(y+'-')&&!P[a].kismi),oYil=tam(yil).length?yil:yil-1,aylar=tam(oYil),ort=aylar.reduce((t,a)=>t+P[a].a,0)/aylar.length;
  const tYil=Math.max(...v.yekdemTahmin.flatMap(t=>Object.keys(t.deger).map(a=>+a.slice(0,4))));
- const tAy=(v.guncel||son).slice(0,7),tSon=tahmin(tAy)!=null?tAy:son;
+ const tAy=bugun,tSon=tahmin(tAy)!=null?tAy:son;
  const enb=Math.max(...[yil-1,yil].flatMap(y=>AY.map((_,i)=>P[anahtar(y,i)]?.a||0))),tavan=Math.ceil(enb/1000)*1000;
  const gAy=Object.keys(G).sort().at(-1);
  return `${veriSeti(v)}<div class="bolum ic piyasa">
@@ -31,20 +31,23 @@ export function icerik(v,bugun=new Date(Date.now()+108e5).toISOString().slice(0,
 <section aria-labelledby="pt"><h2 id="pt">${yil} PTF ve YEKDEM tablosu</h2><table><thead><tr><th scope="col">Ay</th><th scope="col">PTF ortalaması</th><th scope="col">Ağırlıklı PTF</th><th scope="col">${yil-1} PTF ortalaması</th><th scope="col">YEKDEM tahmini</th>${gAy?'<th scope="col">Gerçekleşen YEKDEM</th>':''}</tr></thead><tbody>${AY.map((ad,i)=>{const a=anahtar(yil,i);return `<tr><th scope="row">${ad}${P[a]?.kismi?` <small>${not(a)}</small>`:''}</th><td>${n(P[a]?.a)}</td><td>${n(P[a]?.w)}</td><td>${n(P[anahtar(yil-1,i)]?.a)}</td><td>${n(tahmin(a))}</td>${gAy?`<td>${n(G[a])}</td>`:''}</tr>`}).join('')}</tbody></table>
 <p class="dip">Bütün değerler TL/MWh, KDV hariç. 1.000 TL/MWh, kilovatsaat başına 1 TL demektir. YEKDEM tahmini sütununda her ay için EPDK’nın en son açıkladığı değer yer alır.${gAy?' Gerçekleşen YEKDEM, EPİAŞ’ın o ay için ilk yayımladığı birim fiyattır; sonraki aylarda küçük düzeltmeler yapılabilir.':''}</p></section>
 <section aria-labelledby="pk"><h2 id="pk">EPDK ${tYil} tahminini ne zaman değiştirdi?</h2><table><thead><tr><th scope="col">Resmî Gazete</th>${AY.map(a=>`<th scope="col">${a.slice(0,3)}</th>`).join('')}</tr></thead><tbody>${v.yekdemTahmin.filter(t=>Object.keys(t.deger).some(a=>a.startsWith(tYil+'-'))).map(t=>`<tr><th scope="row"><a href="${k(t.url)}" title="${k(t.karar)}">${gun(t.tarih)}</a></th>${AY.map((_,i)=>`<td>${n(t.deger[anahtar(tYil,i)])}</td>`).join('')}</tr>`).join('')}</tbody></table></section>
-<p class="dip">Kaynaklar: PTF için <a href="https://www.epias.com.tr/">EPİAŞ</a> Elektrik Piyasaları Aylık Raporları, YEKDEM tahmini için Resmî Gazete’de yayımlanan EPDK kararları${gAy?', gerçekleşen YEKDEM için EPİAŞ Şeffaflık Platformu':''}.${v.guncel?` Son güncelleme: ${gun(v.guncel)}.`:''} Bilgi amaçlıdır; sözleşme ve fatura işlemlerinde resmî yayınları esas alın.</p></div>
-<section class="bolum ic haberler" id="haberler"><div class="bas"><h2>Sektörden haberler</h2><p>Enerji yayınlarından seçilen başlıklar. Haberin tamamı kaynağında açılır.${v.haberKontrol?` Son kontrol: ${gun(v.haberKontrol)}.`:''}</p></div><ul>${v.haberler.map(h=>`<li><a href="${k(h.url)}" target="_blank" rel="noopener"><span>${k(h.kaynak)}, ${gun(h.tarih)}</span><b>${k(h.baslik)}</b></a></li>`).join('')}</ul></section>`}
+<p class="dip">Kaynaklar: PTF için <a href="https://www.epias.com.tr/">EPİAŞ</a> Elektrik Piyasaları Aylık Raporları, YEKDEM tahmini için Resmî Gazete’de yayımlanan EPDK kararları${gAy?', gerçekleşen YEKDEM için EPİAŞ Şeffaflık Platformu':''}.${v.guncel?` Son güncelleme: ${gun(v.guncel)}.`:''} Bilgi amaçlıdır; sözleşme ve fatura işlemlerinde resmî yayınları esas alın.</p></div>`}
+/** Haberler sayfasındaki liste. */
+export const haberler=v=>`<section class="bolum ic haberler" aria-label="Haber listesi"><ul>${v.haberler.map(h=>`<li><a href="${k(h.url)}" target="_blank" rel="noopener"><span>${k(h.kaynak)}, ${gun(h.tarih)}</span><b>${k(h.baslik)}</b></a></li>`).join('')}</ul>${v.haberKontrol?`<p class="dip">Kaynaklar en son ${gun(v.haberKontrol)} tarihinde kontrol edildi.</p>`:''}</section>`;
 /** Ana sayfadaki kısa bölüm: son kesin değerler, son 12 ayın PTF'si ve üç haber. */
 export function ozet(v){
  const P=v.ptf,G=v.yekdemGerceklesen,hep=Object.keys(P).sort(),tam=hep.filter(a=>!P[a].kismi).at(-1),g=Object.keys(G).sort().at(-1),ay=hep.slice(-12),enb=Math.max(...ay.map(a=>P[a].a));
  return `<section class="sondurum ic" aria-labelledby="sd"><div><h2 id="sd">Piyasada son durum</h2><dl class="rakamlar"><div><dt>${ayAd(tam)} PTF ortalaması</dt><dd>${n(P[tam].a)} <small>TL/MWh</small></dd></div>${g?`<div><dt>${ayAd(g)} gerçekleşen YEKDEM</dt><dd>${n(G[g])} <small>TL/MWh</small></dd></div>`:''}</dl>
-<div class="aylar" role="img" aria-label="Son ${ay.length} ayın PTF ortalamaları">${ay.map(a=>`<div${P[a].kismi?' class="kismi"':a===tam?' class="son"':''} title="${ayAd(a)}: ${n(P[a].a)} TL/MWh${P[a].kismi?', kesinleşmedi':''}"><i style="height:${Math.round(P[a].a/enb*100)}px"></i>${AY[+a.slice(5)-1].slice(0,3)}</div>`).join('')}</div><p class="aciknot">Aylık PTF ortalaması.${ay.some(a=>P[a].kismi)?' Taralı ay henüz kesinleşmedi.':''}</p></div>
-<div><h2>Sektörden haberler</h2><div class="sonhaber">${v.haberler.slice(0,3).map(h=>`<a href="${k(h.url)}" target="_blank" rel="noopener">${k(h.baslik)}<small>${k(h.kaynak)}, ${gun(h.tarih)}</small></a>`).join('')}</div><a class="tumu" href="piyasa.html">Tüm fiyatlar ve haberler</a></div></section>`}
+<div class="aylar" role="img" aria-label="Son ${ay.length} ayın PTF ortalamaları">${ay.map(a=>`<div${P[a].kismi?' class="kismi"':a===tam?' class="son"':''} title="${ayAd(a)}: ${n(P[a].a)} TL/MWh${P[a].kismi?', kesinleşmedi':''}"><i style="height:${Math.round(P[a].a/enb*100)}px"></i>${AY[+a.slice(5)-1].slice(0,3)}</div>`).join('')}</div><p class="aciknot">Aylık PTF ortalaması.${ay.some(a=>P[a].kismi)?' Taralı ay henüz kesinleşmedi.':''}</p><a class="tumu" href="piyasa.html">Aylık PTF ve YEKDEM tablosu</a></div>
+<div><h2>Sektörden haberler</h2><div class="sonhaber">${v.haberler.slice(0,3).map(h=>`<a href="${k(h.url)}" target="_blank" rel="noopener">${k(h.baslik)}<small>${k(h.kaynak)}, ${gun(h.tarih)}</small></a>`).join('')}</div><a class="tumu" href="haberler.html">Tüm haberler</a></div></section>`}
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const kok=new URL('..',import.meta.url),f=new URL('piyasa.html',kok),h=fs.readFileSync(f,'utf8'),v=JSON.parse(fs.readFileSync(new URL('piyasa.json',kok))),u=ust(v);
  const y=h.replace(/<!--veri-->[\s\S]*<!--\/veri-->/,()=>`<!--veri-->${icerik(v)}<!--/veri-->`)
   .replace(/<title>[^<]*/,()=>'<title>'+u.baslik).replace(/(property="og:title" content=")[^"]*/,(_,a)=>a+u.baslik).replace(/((?:name="description"|property="og:description") content=")[^"]*/g,(_,a)=>a+u.aciklama);
  if(!y.includes('<!--/veri-->'))throw new Error('İşaretli bölüm bulunamadı');
  fs.writeFileSync(f,y);
+ const hf=new URL('haberler.html',kok),hh=fs.readFileSync(hf,'utf8');if(!hh.includes('<!--/haber-->'))throw new Error('Haberler sayfasında işaretli bölüm bulunamadı');
+ fs.writeFileSync(hf,hh.replace(/<!--haber-->[\s\S]*<!--\/haber-->/,()=>`<!--haber-->${haberler(v)}<!--/haber-->`));
  const i=new URL('index.html',kok),e=fs.readFileSync(i,'utf8');if(!e.includes('<!--/ozet-->'))throw new Error('Ana sayfada işaretli bölüm bulunamadı');
  fs.writeFileSync(i,e.replace(/<!--ozet-->[\s\S]*<!--\/ozet-->/,()=>`<!--ozet-->${ozet(v)}<!--/ozet-->`));
- const s=new URL('sitemap.xml',kok);fs.writeFileSync(s,fs.readFileSync(s,'utf8').replace(/(piyasa\.html<\/loc><lastmod>)[^<]*/,(_,a)=>a+v.guncel))}
+ const s=new URL('sitemap.xml',kok);fs.writeFileSync(s,fs.readFileSync(s,'utf8').replace(/(piyasa\.html<\/loc><lastmod>)[^<]*/,(_,a)=>a+v.guncel).replace(/(haberler\.html<\/loc><lastmod>)[^<]*/,(_,a)=>a+v.haberler[0].tarih))}
