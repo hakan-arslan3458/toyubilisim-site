@@ -1,0 +1,6 @@
+/* Sürdürülebilirlik sayfasının kapağı. Ufuk çizgisi yazının altında kalacak yükseklikte. */
+.vadi{position:relative;height:calc(262px + 27*max(12px,1vw));overflow:hidden;background:#bcd2ee;color:var(--murekkep)}.vadi>*{position:relative}
+.vadi>.manzara{position:absolute;inset:0;overflow:hidden}.manzara svg{position:absolute;left:0;bottom:calc(-.8*max(12px,1vw));width:100%;height:auto;aspect-ratio:2720/1530}
+.vadi .ust{height:112px}.vadi .ust .marka img{content:url(logo.svg)}.vadi .ust .uyelik{color:var(--murekkep);box-shadow:inset 0 0 0 2px var(--murekkep)}
+.vadi .sayfa{padding-block:6px 0}.vadi .yol{margin-bottom:8px;color:#1f4a75}.vadi h1{margin:0;font-size:clamp(36px,2.7vw,44px)}.vadi .sayfa p{margin:8px 0 0;font-size:19px;max-width:none}
+.vadi :focus-visible{outline-color:#0b3f86}
