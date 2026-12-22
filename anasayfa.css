@@ -44,3 +44,6 @@ h1{font-size:72px;line-height:1.06}h2{font-size:44px}h3{font-size:25px;line-heig
 .kagit button:hover{background:var(--panel)}.kagit button[aria-pressed=true]{background:var(--gunes);font-weight:700}.kagit button[aria-pressed=true] small{color:var(--murekkep)}.koyu .kagit :focus-visible{outline-color:#0b63ce}
 /* kapanış */
 .kapanis{position:relative;overflow:hidden;padding-block:96px}.kapanis svg{position:absolute;right:calc(var(--kenar) - 90px);top:50%;width:620px;transform:translateY(-50%)}.kapanis>div{position:relative;max-width:640px}.kapanis h2{font-size:52px}.kapanis p{font-size:21px;margin:16px 0 30px}.kapanis .tel{margin-left:26px;font-weight:650}
+
+/* karbon hizmetleri listesi */
+.karbonlar{margin-top:88px}.karbonlar h2{font-size:32px;margin-bottom:28px}.karbonlar ul{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}.karbonlar a{display:block;height:100%;padding:20px 0;border-top:1px solid var(--cizgi);text-decoration:none}.karbonlar b{display:block;font-size:21px;font-weight:650;line-height:1.35}.karbonlar span{color:var(--soluk);font-size:17px}.karbonlar a:hover b{text-decoration:underline 2px var(--gunes);text-underline-offset:5px}
