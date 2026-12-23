@@ -1,6 +1,7 @@
 // piyasa.json verisinden sayfa içeriğini üretir. Doğrudan çalıştırılırsa piyasa.html, haberler.html ve index.html içindeki işaretli bölümleri yeniler.
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {baslikla} from './baslik.mjs';
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const k=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const n=x=>x==null?'<span class="yok">–</span>':x.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -22,7 +23,7 @@ export function icerik(v,bugun=new Date(Date.now()+108e5).toISOString().slice(0,
  const tAy=bugun,tSon=tahmin(tAy)!=null?tAy:son;
  const enb=Math.max(...[yil-1,yil].flatMap(y=>AY.map((_,i)=>P[anahtar(y,i)]?.a||0))),tavan=Math.ceil(enb/1000)*1000;
  const gAy=Object.keys(G).sort().at(-1);
- return `${veriSeti(v)}<div class="bolum ic piyasa">
+ return baslikla(`${veriSeti(v)}<div class="bolum ic piyasa">
 <dl class="ozet"><div><dt>${ayAd(son)} PTF ortalaması</dt><dd>${n(P[son].a)} <small>TL/MWh</small></dd><p>${P[son].kismi?(son>=bugun?'Ay sürüyor, kesin değer ay sonunda belli olur':'Ay bitmeden girilen değer, henüz kesinleşmedi'):P[ayOnce]?`Önceki aydan ${fark(P[son].a,P[ayOnce].a)}`:''}${!P[son].kismi&&once?`, geçen yılın aynı ayından ${fark(P[son].a,once.a)}`:''}.</p></div>
 <div><dt>${oYil} yılı PTF ortalaması</dt><dd>${n(ort)} <small>TL/MWh</small></dd><p>Tamamlanan ${aylar.length} ayın basit ortalaması.</p></div>
 <div><dt>${ayAd(tSon)} YEKDEM tahmini</dt><dd>${n(tahmin(tSon))} <small>TL/MWh</small></dd><p>EPDK’nın öngördüğü birim maliyet.</p></div>${gAy?`<div><dt>${ayAd(gAy)} gerçekleşen YEKDEM</dt><dd>${n(G[gAy])} <small>TL/MWh</small></dd><p>EPİAŞ’ın yayımladığı birim maliyet.</p></div>`:''}</dl>
@@ -31,15 +32,15 @@ export function icerik(v,bugun=new Date(Date.now()+108e5).toISOString().slice(0,
 <section aria-labelledby="pt"><h2 id="pt">${yil} PTF ve YEKDEM tablosu</h2><table><thead><tr><th scope="col">Ay</th><th scope="col">PTF ortalaması</th><th scope="col">Ağırlıklı PTF</th><th scope="col">${yil-1} PTF ortalaması</th><th scope="col">YEKDEM tahmini</th>${gAy?'<th scope="col">Gerçekleşen YEKDEM</th>':''}</tr></thead><tbody>${AY.map((ad,i)=>{const a=anahtar(yil,i);return `<tr><th scope="row">${ad}${P[a]?.kismi?` <small>${not(a)}</small>`:''}</th><td>${n(P[a]?.a)}</td><td>${n(P[a]?.w)}</td><td>${n(P[anahtar(yil-1,i)]?.a)}</td><td>${n(tahmin(a))}</td>${gAy?`<td>${n(G[a])}</td>`:''}</tr>`}).join('')}</tbody></table>
 <p class="dip">Bütün değerler TL/MWh, KDV hariç. 1.000 TL/MWh, kilovatsaat başına 1 TL demektir. YEKDEM tahmini sütununda her ay için EPDK’nın en son açıkladığı değer yer alır.${gAy?' Gerçekleşen YEKDEM, EPİAŞ’ın o ay için ilk yayımladığı birim fiyattır; sonraki aylarda küçük düzeltmeler yapılabilir.':''}</p></section>
 <section aria-labelledby="pk"><h2 id="pk">EPDK ${tYil} tahminini ne zaman değiştirdi?</h2><table><thead><tr><th scope="col">Resmî Gazete</th>${AY.map(a=>`<th scope="col">${a.slice(0,3)}</th>`).join('')}</tr></thead><tbody>${v.yekdemTahmin.filter(t=>Object.keys(t.deger).some(a=>a.startsWith(tYil+'-'))).map(t=>`<tr><th scope="row"><a href="${k(t.url)}" title="${k(t.karar)}">${gun(t.tarih)}</a></th>${AY.map((_,i)=>`<td>${n(t.deger[anahtar(tYil,i)])}</td>`).join('')}</tr>`).join('')}</tbody></table></section>
-<p class="dip">Kaynaklar: PTF için <a href="https://www.epias.com.tr/">EPİAŞ</a> Elektrik Piyasaları Aylık Raporları, YEKDEM tahmini için Resmî Gazete’de yayımlanan EPDK kararları${gAy?', gerçekleşen YEKDEM için EPİAŞ Şeffaflık Platformu':''}.${v.guncel?` Son güncelleme: ${gun(v.guncel)}.`:''} Bilgi amaçlıdır; sözleşme ve fatura işlemlerinde resmî yayınları esas alın.</p></div>`}
+<p class="dip">Kaynaklar: PTF için <a href="https://www.epias.com.tr/">EPİAŞ</a> Elektrik Piyasaları Aylık Raporları, YEKDEM tahmini için Resmî Gazete’de yayımlanan EPDK kararları${gAy?', gerçekleşen YEKDEM için EPİAŞ Şeffaflık Platformu':''}.${v.guncel?` Son güncelleme: ${gun(v.guncel)}.`:''} Bilgi amaçlıdır; sözleşme ve fatura işlemlerinde resmî yayınları esas alın.</p></div>`)}
 /** Haberler sayfasındaki liste. */
 export const haberler=v=>`<section class="bolum ic haberler" aria-label="Haber listesi"><ul>${v.haberler.map(h=>`<li><a href="${k(h.url)}" target="_blank" rel="noopener"><span>${k(h.kaynak)}, ${gun(h.tarih)}</span><b>${k(h.baslik)}</b></a></li>`).join('')}</ul>${v.haberKontrol?`<p class="dip">Kaynaklar en son ${gun(v.haberKontrol)} tarihinde kontrol edildi.</p>`:''}</section>`;
 /** Ana sayfadaki kısa bölüm: son kesin değerler, son 12 ayın PTF'si ve üç haber. */
 export function ozet(v){
  const P=v.ptf,G=v.yekdemGerceklesen,hep=Object.keys(P).sort(),tam=hep.filter(a=>!P[a].kismi).at(-1),g=Object.keys(G).sort().at(-1),ay=hep.slice(-12),enb=Math.max(...ay.map(a=>P[a].a));
- return `<section class="sondurum ic" aria-labelledby="sd"><div><h2 id="sd">Piyasada son durum</h2><dl class="rakamlar"><div><dt>${ayAd(tam)} PTF ortalaması</dt><dd>${n(P[tam].a)} <small>TL/MWh</small></dd></div>${g?`<div><dt>${ayAd(g)} gerçekleşen YEKDEM</dt><dd>${n(G[g])} <small>TL/MWh</small></dd></div>`:''}</dl>
+ return baslikla(`<section class="sondurum ic" aria-labelledby="sd"><div><h2 id="sd">Piyasada son durum</h2><dl class="rakamlar"><div><dt>${ayAd(tam)} PTF ortalaması</dt><dd>${n(P[tam].a)} <small>TL/MWh</small></dd></div>${g?`<div><dt>${ayAd(g)} gerçekleşen YEKDEM</dt><dd>${n(G[g])} <small>TL/MWh</small></dd></div>`:''}</dl>
 <div class="aylar" role="img" aria-label="Son ${ay.length} ayın PTF ortalamaları">${ay.map(a=>`<div${P[a].kismi?' class="kismi"':a===tam?' class="son"':''} title="${ayAd(a)}: ${n(P[a].a)} TL/MWh${P[a].kismi?', kesinleşmedi':''}"><i style="height:${Math.round(P[a].a/enb*100)}px"></i>${AY[+a.slice(5)-1].slice(0,3)}</div>`).join('')}</div><p class="aciknot">Aylık PTF ortalaması.${ay.some(a=>P[a].kismi)?' Taralı ay henüz kesinleşmedi.':''}</p><a class="tumu" href="piyasa.html">Aylık PTF ve YEKDEM tablosu</a></div>
-<div><h2>Sektörden haberler</h2><div class="sonhaber">${v.haberler.slice(0,3).map(h=>`<a href="${k(h.url)}" target="_blank" rel="noopener">${k(h.baslik)}<small>${k(h.kaynak)}, ${gun(h.tarih)}</small></a>`).join('')}</div><a class="tumu" href="haberler.html">Tüm haberler</a></div></section>`}
+<div><h2>Sektörden haberler</h2><div class="sonhaber">${v.haberler.slice(0,3).map(h=>`<a href="${k(h.url)}" target="_blank" rel="noopener">${k(h.baslik)}<small>${k(h.kaynak)}, ${gun(h.tarih)}</small></a>`).join('')}</div><a class="tumu" href="haberler.html">Tüm haberler</a></div></section>`)}
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const kok=new URL('..',import.meta.url),f=new URL('piyasa.html',kok),h=fs.readFileSync(f,'utf8'),v=JSON.parse(fs.readFileSync(new URL('piyasa.json',kok))),u=ust(v);
  const y=h.replace(/<!--veri-->[\s\S]*<!--\/veri-->/,()=>`<!--veri-->${icerik(v)}<!--/veri-->`)
