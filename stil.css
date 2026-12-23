@@ -15,8 +15,8 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 .atla{position:absolute;left:-9999px}.atla:focus{left:16px;top:16px;background:#fff;padding:10px 16px;z-index:9}
 .ic{padding-inline:var(--kenar)}
 .turuncu{background:var(--gunes)}
-.ust{display:flex;align-items:center;gap:28px;height:136px}
-.marka{margin-right:auto;line-height:0}.marka img{width:270px;height:auto}
+.ust{display:flex;align-items:center;gap:28px;height:100px}
+.marka{margin-right:auto;line-height:0}.marka img{width:210px;height:auto}
 .ust nav{display:flex;gap:20px}
 .ust nav a{white-space:nowrap;text-decoration:none;font-size:16px;font-weight:550;padding:8px 0;border-bottom:2px solid transparent}
 .ust nav a:hover,.ust nav a[aria-current]{border-color:currentColor}
