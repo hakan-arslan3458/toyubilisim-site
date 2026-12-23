@@ -164,6 +164,12 @@
  },
  "haberler": [
   {
+   "baslik": "EPDK lisanssız elektrikte mahsuplaşmayı değiştirdi",
+   "url": "https://yesilhaber.net/epdk-lisanssiz-elektrik-mahsuplasma-15129/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-23"
+  },
+  {
    "baslik": "Murat Yenilenebilir Enerji, Akseki’de depolamalı GES kuracak",
    "url": "https://www.enerjigunlugu.net/murat-yenilenebilir-enerji-aksekide-depolamali-ges-kuracak-71082h.htm",
    "kaynak": "Enerji Günlüğü",
@@ -224,12 +230,6 @@
    "tarih": "2026-12-20"
   },
   {
-   "baslik": "Çivril ve Bekilli-2 Depolamalı GES imar planları 15 gün süreyle askıya çıktı",
-   "url": "https://yesilhaber.net/civril-bekilli-2-depolamali-ges-imar-planlari/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-19"
-  },
-  {
    "baslik": "SKDM İşletmeci Emisyon Raporu Şablonu yayımlandı",
    "url": "https://yesilekonomi.com/skdm-isletmeci-emisyon-raporu-sablonu-yayimlandi/",
    "kaynak": "Yeşil Ekonomi",
@@ -238,6 +238,12 @@
  ],
  "yekdemTahminElle": {},
  "haberOto": [
+  {
+   "baslik": "EPDK lisanssız elektrikte mahsuplaşmayı değiştirdi",
+   "url": "https://yesilhaber.net/epdk-lisanssiz-elektrik-mahsuplasma-15129/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-23"
+  },
   {
    "baslik": "Murat Yenilenebilir Enerji, Akseki’de depolamalı GES kuracak",
    "url": "https://www.enerjigunlugu.net/murat-yenilenebilir-enerji-aksekide-depolamali-ges-kuracak-71082h.htm",
