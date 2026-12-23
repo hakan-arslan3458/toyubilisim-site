@@ -65,7 +65,7 @@ details p{padding:0 60px 24px 0;color:var(--soluk)}
 form .ikili{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
 .alan{display:block;font-weight:600;font-size:16px}
 .alan small,.birak small{font-weight:400;color:var(--soluk);font-size:15px}
-.alan input,.alan textarea{display:block;width:100%;margin-top:6px;font:400 17px/1.45 "DM Sans",Arial,sans-serif;color:var(--murekkep);padding:12px 14px;border:1px solid #7b8ba0;border-radius:4px;background:#fff}
+.alan input,.alan select,.alan textarea{display:block;width:100%;margin-top:6px;font:400 17px/1.45 "DM Sans",Arial,sans-serif;color:var(--murekkep);padding:12px 14px;border:1px solid #7b8ba0;border-radius:4px;background:#fff}
 .alan textarea{min-height:150px;resize:vertical}
 fieldset{border:0;margin:30px 0 0;padding:0}legend{font-weight:600;font-size:16px;padding:0;margin-bottom:10px}
 .kutu{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.45;cursor:pointer}
@@ -128,3 +128,24 @@ body:has(.wa) footer .alt{padding-bottom:112px}
 .kapakli .ust .marka img{content:url(logo.svg)}.kapakli .yol{margin-bottom:8px;color:#1f4a75}
 .kapakli .sayfa{padding-block:6px 0}.kapakli .sayfa h1{margin:0;font-size:clamp(36px,2.7vw,44px);line-height:1.15;max-width:14em}.kapakli .sayfa p{margin:8px 0 0;font-size:19px;max-width:32em}
 .kapakli :focus-visible{outline-color:#0b3f86}
+
+/* enerji rehberi */
+.rehberi section:first-child{margin-top:0}.rehberi section>div+div>:first-child{margin-top:0}.rehberi section>div+div>table:first-child thead th{padding-top:4px}.rehberi p+p,.rehberi ul+p,.rehberi ol+p,.rehberi table+p{margin-top:14px}.rehberi .hesap+p{margin-top:20px}.rehberi section h2{font-size:28px;line-height:1.2;padding-right:40px}
+.rehberi section ul,.rehberi section ol{list-style:revert;padding-left:22px;margin-top:14px}.rehberi section li{padding:5px 0}.rehberi .hesap p+p{margin-top:0}
+/* reaktif ceza hesaplayıcısı */
+.hesapla{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--cizgi);margin-bottom:24px;line-height:1.4}
+.girdi{padding:28px 30px 32px}.girdi label{display:block;font-size:16px;font-weight:600}.girdi label:not(:first-child){margin-top:18px}.girdi small{font-size:15px;font-weight:400;color:var(--soluk)}
+.kutu{display:flex;align-items:center;margin-top:6px;border:1px solid #7b8ba0;border-radius:4px;background:#fff}.kutu:focus-within{outline:3px solid #0b63ce;outline-offset:1px}
+.kutu input,.kutu select{flex:1;min-width:0;width:100%;height:46px;margin:0;padding:0 14px;border:0;outline:0;background:none;color:var(--murekkep);font:500 18px "DM Sans",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.kutu input{appearance:textfield;-moz-appearance:textfield}.kutu input::-webkit-inner-spin-button,.kutu input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.kutu span{padding-right:14px;font-size:15px;color:var(--soluk);white-space:nowrap}
+.sonuc{background:var(--panel);padding:28px 30px 32px;display:flex;flex-direction:column}.rehberi .sonuc p{margin:0}.rehberi .sonuc .karar{font-size:24px;font-weight:700;margin-bottom:26px}
+.oran{margin-bottom:26px}.oran>div:first-child{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600}.oran strong{font-size:26px;font-variant-numeric:tabular-nums}
+.cubuk{position:relative;height:10px;margin:8px 0;background:#cfdae6}.cubuk i{display:block;height:100%;max-width:100%;background:var(--murekkep)}.asti .cubuk i{background:var(--gunes)}.cubuk u{position:absolute;top:-5px;width:2px;height:20px;background:var(--murekkep)}.oran p{font-size:16px;color:var(--soluk)}
+.rehberi .sonuc .bedel{margin-top:auto;padding-top:20px;border-top:1px solid #c3d0dd;font-size:16px}
+/* rehber sayfası: iç başlıklar */
+.konular{display:flex;gap:40px;padding-block:22px;border-bottom:1px solid var(--cizgi)}.konular a{font-weight:600;font-size:17px;text-decoration:none}.konular a:hover{text-decoration:underline}
+.rehberli section{scroll-margin-top:32px}.rehberli section>ul>li{padding:26px 0 30px;border-top:1px solid var(--cizgi)}.rehberli h3{font-size:23px}.rehberli li p{color:var(--soluk);margin-top:4px}
+.rehberli h3 a,.rehberli li li a{display:inline;padding:0;border:0;text-decoration:none}.rehberli h3 a:hover,.rehberli li li a:hover{text-decoration:underline}
+.rehberli li ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;margin-top:14px}.rehberli li li{font-size:16px;line-height:1.45;color:#1f4a75}
+/* yedi başlıklı menü dar pencerede de sığsın */
+@media (max-width:1359px){.ust{gap:20px}.ust nav{gap:15px}.ust nav a{font-size:15px}.ust .marka img{width:180px}.ust .dugme{font-size:15px;padding:10px 14px}}
