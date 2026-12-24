@@ -1,7 +1,7 @@
 (() => {
   const f = document.querySelector('#basvuru'); if (!f) return;
   const parametreler = new URLSearchParams(location.search);
-  const kaynaklar = { 'anasayfa': 'Ana sayfa', 'hesaplayici': 'Birim fiyat hesaplayıcısı', 'enerji-paneli': 'Enerji kontrol merkezi', 'ornek-analizler': 'Örnek analizler' };
+  const kaynaklar = { 'anasayfa': 'Ana sayfa', 'ornek-analizler': 'Örnek analizler' };
   const kaynak = Object.hasOwn(kaynaklar, parametreler.get('kaynak')) ? kaynaklar[parametreler.get('kaynak')] : '';
   const konuDegerleri = {
     tedarik: 'Elektrik tedarik ve tarife optimizasyonu',
@@ -25,38 +25,6 @@
   f.querySelectorAll('[name=basvuru_turu]').forEach(el => el.addEventListener('change', () => {
     if (belgeler && tur.checked) belgeler.open = true;
   }));
-  try {
-    const ham = sessionStorage.getItem('toyu-teklif-onizleme');
-    sessionStorage.removeItem('toyu-teklif-onizleme');
-    if (niyet === 'teklif' && ham) {
-      const veri = JSON.parse(ham), { tuketim, mevcut, yeni, zaman } = veri;
-      if ([tuketim, mevcut, yeni].every(n => Number.isFinite(n) && n > 0 && n <= 1e6) &&
-          mevcut >= 100 && yeni >= 100 && Number.isFinite(zaman) && Date.now() - zaman >= 0 && Date.now() - zaman < 15 * 60 * 1000) {
-        const sayi = n => n.toLocaleString('tr-TR', { maximumFractionDigits: 4 });
-        f.elements.aciklama.value = [
-          'Birim fiyat karşılaştırması:',
-          'Aylık tüketim: ' + sayi(tuketim) + ' MWh',
-          'Mevcut birim fiyat: ' + sayi(mevcut) + ' TL/MWh',
-          'Yeni teklif: ' + sayi(yeni) + ' TL/MWh',
-          '',
-          'Teklif koşullarımın değerlendirilmesini rica ederim.'
-        ].join('\n');
-        document.querySelector('#teklif-onizleme').hidden = false;
-      }
-    }
-  } catch (_) { /* Önizleme yoksa müşteri formu elle doldurabilir. */ }
-  try {
-    const ham = sessionStorage.getItem('toyu-panel-onizleme');
-    sessionStorage.removeItem('toyu-panel-onizleme');
-    if (niyet === 'teklif' && parametreler.get('kaynak') === 'enerji-paneli' && ham) {
-      const veri = JSON.parse(ham);
-      if (typeof veri.summary === 'string' && veri.summary.length <= 2000 &&
-          Number.isFinite(veri.time) && Date.now() - veri.time >= 0 && Date.now() - veri.time < 15 * 60 * 1000) {
-        f.elements.aciklama.value = veri.summary;
-        document.querySelector('#teklif-onizleme').hidden = false;
-      }
-    }
-  } catch (_) { /* Önizleme yoksa form elle doldurulabilir. */ }
   const MB = 1048576, SINIR = 20 * MB, ADET = 15;
   const IZIN = { fatura: ['pdf', 'jpg', 'jpeg', 'png', 'heic'], tuketim: ['xlsx', 'xls', 'csv'] };
   const secili = { fatura: [], tuketim: [] }, durum = f.querySelector('.durum'), dugme = f.querySelector('[type=submit]');

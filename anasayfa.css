@@ -86,3 +86,6 @@ h1{font-size:36px;line-height:1.15}h2{font-size:32px}h3{font-size:21px;line-heig
  .sondurum{padding-block:30px;gap:28px}.sondurum h2{font-size:22px}.rakamlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.rakamlar dd{font-size:clamp(23px,6vw,29px)}.rakamlar small{display:block;font-size:13px}.rakamlar dt{font-size:13px}.aylar{gap:3px}.aylar div{min-width:0;font-size:10px}.aylar i{margin-bottom:4px}
  .kapanis{padding-block:38px}.kapanis h2{font-size:28px}.kapanis p{font-size:16px}.kapanis svg{right:-75px;width:250px;opacity:.2}.alt{padding-block:38px 30px}
 }
+
+/* GES hizmet fotoğrafı; kullanıcı girdisi gerektirmez. */
+.ges-tanitim-foto{position:relative;margin:0;min-width:0;border-radius:6px;overflow:hidden}.ges-tanitim-foto img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}.ges-tanitim-foto figcaption{position:absolute;bottom:12px;right:12px;background:#15243bdf;color:#fff;padding:4px 8px;font-size:12px;border-radius:3px}
