@@ -1,7 +1,7 @@
 (() => {
   const f = document.querySelector('#basvuru'); if (!f) return;
   const parametreler = new URLSearchParams(location.search);
-  const kaynaklar = { 'anasayfa': 'Ana sayfa', 'ornek-analizler': 'Örnek analizler', 'raporlar': 'Örnek raporlar', 'enerji-bulteni': 'Enerji bülteni', 'sektorler': 'Sektörel çözümler', 'proje-taahhut': 'Proje ve taahhüt', 'sektor-demir-celik': 'Demir-Çelik ve Metal', 'sektor-tekstil': 'Tekstil ve Boyahane', 'sektor-plastik-ambalaj': 'Plastik ve Ambalaj', 'sektor-gida-soguk-depo': 'Gıda ve Soğuk Hava Depoları' };
+  const kaynaklar = { 'anasayfa': 'Ana sayfa', 'aylik-enerji-yonetimi': 'Aylık enerji yönetimi', 'aylik-enerji-raporu': 'Örnek aylık enerji raporu', 'calisma-standardi': 'Çalışma ve teslim standardı', 'ornek-analizler': 'Örnek analizler', 'raporlar': 'Örnek raporlar', 'enerji-bulteni': 'Enerji bülteni', 'sektorler': 'Sektörel çözümler', 'proje-taahhut': 'Proje ve taahhüt', 'sektor-demir-celik': 'Demir-Çelik ve Metal', 'sektor-tekstil': 'Tekstil ve Boyahane', 'sektor-plastik-ambalaj': 'Plastik ve Ambalaj', 'sektor-gida-soguk-depo': 'Gıda ve Soğuk Hava Depoları' };
   const kaynak = Object.hasOwn(kaynaklar, parametreler.get('kaynak')) ? kaynaklar[parametreler.get('kaynak')] : '';
   const konuDegerleri = {
     tedarik: 'Elektrik tedarik ve tarife optimizasyonu',

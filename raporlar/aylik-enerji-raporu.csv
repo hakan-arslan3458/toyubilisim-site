@@ -1,0 +1,7 @@
+﻿Tesis;Tüketim (MWh);Faturalandırılan enerji bedeli (TL);Kontrol hesabı (TL);Teorik fark (TL)
+Tesis A (temsilî);180;604800;593280;11520
+Tesis B (temsilî);120;403200;395520;7680
+Toplam;300;1008000;988800;19200
+
+Varsayım;PTF 2800 TL/MWh ve YEKDEM 400 TL/MWh;Sözleşme katsayısı 1,03;Varsayılan fatura katsayısı 1,05;Vergi ve enerji dışı bedeller hariç
+Not;Kurgusal örnek;Gerçek müşteri veya gerçekleşmiş tasarruf değildir;;
