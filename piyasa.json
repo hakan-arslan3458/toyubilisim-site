@@ -164,6 +164,18 @@
  },
  "haberler": [
   {
+   "baslik": "EPDK dört enerji piyasasında cezaları yüzde 27,83 artırdı",
+   "url": "https://yesilhaber.net/epdk-2027-enerji-piyasalari-para-cezalari/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-25"
+  },
+  {
+   "baslik": "Cumhurbaşkanlığı, TEİAŞ ve BOTAŞ yatırımlarında gecikmelerin önlenmesini istedi",
+   "url": "https://yesilhaber.net/teias-botas-iletim-yatirimlari-genelgesi/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-25"
+  },
+  {
    "baslik": "RNC Avrasya, Niğde’de bir depolamalı güneş santrali daha kuracak",
    "url": "https://www.enerjigunlugu.net/rnc-avrasya-nigdede-bir-depolamali-gunes-santrali-daha-kuracak-71115h.htm",
    "kaynak": "Enerji Günlüğü",
@@ -200,12 +212,6 @@
    "tarih": "2026-12-24"
   },
   {
-   "baslik": "EPDK lisanssız elektrikte mahsuplaşmayı değiştirdi",
-   "url": "https://yesilhaber.net/epdk-lisanssiz-elektrik-mahsuplasma-15129/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-23"
-  },
-  {
    "baslik": "Lisanssız üreticilerin elektrik hesabına depo eklendi",
    "url": "https://www.enerjigunlugu.net/lisanssiz-ureticilerin-elektrik-hesabina-depo-eklendi-71104h.htm",
    "kaynak": "Enerji Günlüğü",
@@ -224,12 +230,6 @@
    "tarih": "2026-12-23"
   },
   {
-   "baslik": "SKDM emisyon raporunu kim hazırlayacak?",
-   "url": "https://yesilhaber.net/skdm-emisyon-raporu-sablonu/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-22"
-  },
-  {
    "baslik": "Gümrük Muayene Memurları Derneği SKDM rehberi yayınladı",
    "url": "https://yesilekonomi.com/gumruk-muayene-memurlari-dernegi-skdm-rehberi-yayinladi/",
    "kaynak": "Yeşil Ekonomi",
@@ -238,6 +238,18 @@
  ],
  "yekdemTahminElle": {},
  "haberOto": [
+  {
+   "baslik": "EPDK dört enerji piyasasında cezaları yüzde 27,83 artırdı",
+   "url": "https://yesilhaber.net/epdk-2027-enerji-piyasalari-para-cezalari/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-25"
+  },
+  {
+   "baslik": "Cumhurbaşkanlığı, TEİAŞ ve BOTAŞ yatırımlarında gecikmelerin önlenmesini istedi",
+   "url": "https://yesilhaber.net/teias-botas-iletim-yatirimlari-genelgesi/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-25"
+  },
   {
    "baslik": "RNC Avrasya, Niğde’de bir depolamalı güneş santrali daha kuracak",
    "url": "https://www.enerjigunlugu.net/rnc-avrasya-nigdede-bir-depolamali-gunes-santrali-daha-kuracak-71115h.htm",
@@ -465,17 +477,11 @@
    "url": "https://yesilekonomi.com/2027de-36-depolamali-santral-yekdem-destegi-saglayacak/",
    "kaynak": "Yeşil Ekonomi",
    "tarih": "2026-12-11"
-  },
-  {
-   "baslik": "Ulusal Elektrik Şebekesi 2024 Yılı Emisyon Faktörü açıklandı",
-   "url": "https://yesilekonomi.com/ulusal-elektrik-sebekesi-2024-yili-emisyon-faktoru-aciklandi/",
-   "kaynak": "Yeşil Ekonomi",
-   "tarih": "2026-12-10"
   }
  ],
  "haberPanel": {
   "ekle": [],
   "gizle": []
  },
- "haberKontrol": "2026-12-24"
+ "haberKontrol": "2026-12-25"
 }
