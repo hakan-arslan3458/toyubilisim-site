@@ -20,7 +20,7 @@
 .hizmetler.gorsel-hizmetler{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
 .gorsel-hizmetler a,.gorsel-hizmetler a:nth-child(4n+1),.gorsel-hizmetler a:nth-child(4n){grid-column:auto;display:block;border:1px solid #d7e1ec;border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 5px 18px #0f30570a;transition:box-shadow .2s,border-color .2s}
 .gorsel-hizmetler a:hover{box-shadow:0 10px 28px #0f305718;border-color:#9cafc3}
-.gorsel-hizmetler figure{height:clamp(195px,20vw,268px);margin:0;border-radius:0;overflow:hidden}
+.gorsel-hizmetler figure{height:clamp(215px,22vw,305px);margin:0;border-radius:0;overflow:hidden}
 .gorsel-hizmetler figure img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .25s}
 .gorsel-hizmetler a:hover figure img{transform:scale(1.025)}
 .gorsel-hizmetler .hizmet-metin{padding:21px 23px 24px}
@@ -67,10 +67,10 @@
  .ana-vitrin .gorsel-baslik .baslik-metin{position:relative;z-index:1;max-width:min(51%,680px);padding-block:12px}
  .ana-vitrin .gorsel-baslik .vitrin-foto{position:absolute;inset:0;z-index:0;border-radius:0;box-shadow:none}
  .ana-vitrin .gorsel-baslik .vitrin-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,28,49,.79) 0%,rgba(8,28,49,.46) 38%,rgba(8,28,49,.09) 61%,transparent 78%);pointer-events:none}
- .ana-vitrin .vitrin-foto img{width:100%;height:100%;object-position:50% 53%;object-fit:cover}
+ .ana-vitrin .vitrin-foto img{width:100%;height:100%;object-position:50% 30%;object-fit:cover}
  .ana-vitrin .vitrin-foto figcaption{z-index:1;right:var(--kenar)}
  .ana-vitrin .baslik-metin h1{font-size:clamp(38px,3.4vw,58px);max-width:15em}
  .ana-vitrin .baslik-metin p{max-width:32em}
 }
 /* Keep helmet, face and measurement equipment visible in cropped images. */
-.gorsel-hizmetler img[src$="verimlilik.webp"],.vitrin-foto img[src$="verimlilik.webp"],.vaka-foto img[src$="verimlilik.webp"]{object-position:center 32%}
+.gorsel-hizmetler img[src$="verimlilik.webp"],.vitrin-foto img[src$="verimlilik.webp"],.vaka-foto img[src$="verimlilik.webp"]{object-position:center top}
