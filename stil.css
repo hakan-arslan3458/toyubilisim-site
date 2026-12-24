@@ -138,10 +138,11 @@ body:has(.wa) footer .alt{padding-bottom:112px}
 .olcu{display:flex;align-items:center;margin-top:6px;border:1px solid #7b8ba0;border-radius:4px;background:#fff}.olcu:focus-within{outline:3px solid #0b63ce;outline-offset:1px}
 .olcu input,.olcu select{flex:1;min-width:0;width:100%;height:46px;margin:0;padding:0 14px;border:0;outline:0;background:none;color:var(--murekkep);font:500 18px "DM Sans",Arial,sans-serif;font-variant-numeric:tabular-nums}
 .olcu input{appearance:textfield;-moz-appearance:textfield}.olcu input::-webkit-inner-spin-button,.olcu input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.olcu span{padding-right:14px;font-size:15px;color:var(--soluk);white-space:nowrap}
-.sonuc{background:var(--panel);padding:28px 30px 32px;display:flex;flex-direction:column}.rehberi .sonuc p{margin:0}.rehberi .sonuc .karar{font-size:24px;font-weight:700;margin-bottom:26px}
+.sonuc{background:var(--panel);padding:28px 30px 32px;display:flex;flex-direction:column}.fatura .sonuc p{margin:0}.fatura .sonuc .karar{font-size:24px;font-weight:700;margin-bottom:26px}
 .oran{margin-bottom:26px}.oran>div:first-child{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600}.oran strong{font-size:26px;font-variant-numeric:tabular-nums}
 .cubuk{position:relative;height:10px;margin:8px 0;background:#cfdae6}.cubuk i{display:block;height:100%;max-width:100%;background:var(--murekkep)}.asti .cubuk i{background:var(--gunes)}.cubuk u{position:absolute;top:-5px;width:2px;height:20px;background:var(--murekkep)}.oran p{font-size:16px;color:var(--soluk)}
-.rehberi .sonuc .bedel{margin-top:auto;padding-top:20px;border-top:1px solid #c3d0dd;font-size:16px}
+.fatura .sonuc .bedel{margin-top:auto;padding-top:20px;border-top:1px solid #c3d0dd;font-size:16px}
+.hizli{margin-left:14px;font-size:15px;font-weight:500;white-space:nowrap}#reaktif-hesap{scroll-margin-top:24px}#reaktif-hesap .hesapla{margin:16px 0 14px}
 /* rehber sayfası: iç başlıklar */
 .bolumler{display:flex;gap:40px;padding-block:22px;border-bottom:1px solid var(--cizgi)}.bolumler a{font-weight:600;font-size:17px;text-decoration:none}.bolumler a:hover{text-decoration:underline}
 .rehberli section{scroll-margin-top:32px}.rehberli section>ul>li{padding:26px 0 30px;border-top:1px solid var(--cizgi)}.rehberli h3{font-size:23px}.rehberli li p{color:var(--soluk);margin-top:4px}
