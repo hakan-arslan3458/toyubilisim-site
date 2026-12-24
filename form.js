@@ -1,5 +1,48 @@
 (() => {
   const f = document.querySelector('#basvuru'); if (!f) return;
+  const parametreler = new URLSearchParams(location.search);
+  const konuDegerleri = {
+    tedarik: 'Elektrik tedarik ve tarife optimizasyonu',
+    verimlilik: 'Enerji verimliliği',
+    ges: 'GES fizibilite, performans ve mahsuplaşma denetimi',
+    karbon: 'Karbon ayak izi (kurum veya ürün)',
+    skdm: 'SKDM (CBAM) verisi',
+    surdurulebilirlik: 'Sürdürülebilirlik raporu, net sıfır, su',
+    belge: 'Yeşil enerji belgeleri veya eğitim'
+  };
+  const tur = f.querySelector('[name=basvuru_turu][value=analiz]');
+  const belgeler = f.querySelector('.dosya-detay');
+  const niyet = parametreler.get('talep');
+  const konu = konuDegerleri[parametreler.get('konu')];
+  if (niyet === 'analiz' || niyet === 'teklif') {
+    tur.checked = true;
+    if (belgeler) belgeler.open = true;
+  }
+  if (niyet === 'teklif') f.elements.teklif.checked = true;
+  if (konu) { const secenek = [...f.querySelectorAll('[name=konular]')].find(el => el.value === konu); if (secenek) secenek.checked = true; }
+  f.querySelectorAll('[name=basvuru_turu]').forEach(el => el.addEventListener('change', () => {
+    if (belgeler && tur.checked) belgeler.open = true;
+  }));
+  try {
+    const ham = sessionStorage.getItem('toyu-teklif-onizleme');
+    sessionStorage.removeItem('toyu-teklif-onizleme');
+    if (niyet === 'teklif' && ham) {
+      const veri = JSON.parse(ham), { tuketim, mevcut, yeni, zaman } = veri;
+      if ([tuketim, mevcut, yeni].every(n => Number.isFinite(n) && n > 0 && n <= 1e6) &&
+          mevcut >= 100 && yeni >= 100 && Number.isFinite(zaman) && Date.now() - zaman >= 0 && Date.now() - zaman < 15 * 60 * 1000) {
+        const sayi = n => n.toLocaleString('tr-TR', { maximumFractionDigits: 4 });
+        f.elements.aciklama.value = [
+          'Birim fiyat karşılaştırması:',
+          'Aylık tüketim: ' + sayi(tuketim) + ' MWh',
+          'Mevcut birim fiyat: ' + sayi(mevcut) + ' TL/MWh',
+          'Yeni teklif: ' + sayi(yeni) + ' TL/MWh',
+          '',
+          'Teklif koşullarımın değerlendirilmesini rica ederim.'
+        ].join('\n');
+        document.querySelector('#teklif-onizleme').hidden = false;
+      }
+    }
+  } catch (_) { /* Önizleme yoksa müşteri formu elle doldurabilir. */ }
   const MB = 1048576, SINIR = 20 * MB, ADET = 15;
   const IZIN = { fatura: ['pdf', 'jpg', 'jpeg', 'png', 'heic'], tuketim: ['xlsx', 'xls', 'csv'] };
   const secili = { fatura: [], tuketim: [] }, durum = f.querySelector('.durum'), dugme = f.querySelector('[type=submit]');
@@ -37,13 +80,16 @@
   f.addEventListener('submit', async e => {
     e.preventDefault(); if (dugme.disabled) return;
     const v = new FormData(f), al = k => (v.get(k) || '').trim();
-    if (!al('aciklama') && !hepsi().length && !v.get('teklif')) { yaz('Bir dosya ekleyin, sorunuzu yazın veya fiyat teklifi kutusunu işaretleyin.', true); return; }
+    if (al('basvuru_turu') !== 'gorusme' && !al('aciklama') && !hepsi().length && !v.get('teklif')) { yaz('Bir dosya ekleyin, sorunuzu yazın veya fiyat teklifi kutusunu işaretleyin.', true); return; }
     dugme.disabled = true; dugme.textContent = 'Gönderiliyor…'; yaz(hepsi().length ? 'Dosyalar yükleniyor, sayfayı kapatmayın.' : '');
     try {
       const dosyalar = [];
       for (const tur of ['fatura', 'tuketim']) for (const d of secili[tur]) dosyalar.push({ tur, ad: d.name, veri: await oku(d) });
+      const turNotu = (al('basvuru_turu') === 'gorusme' ? 'Talep türü: Ön görüşme' : 'Talep türü: Detaylı analiz / teklif');
+      const aciklama = al('aciklama');
+      const notluAciklama = turNotu + (aciklama ? '\n\n' + aciklama : '');
       const y = await fetch(f.dataset.adres, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
-        firma: al('firma'), ad: al('ad'), eposta: al('eposta'), telefon: al('telefon'), konular: v.getAll('konular'), teklif: !!v.get('teklif'), aciklama: al('aciklama'), web: al('web'), dosyalar }) });
+        firma: al('firma'), ad: al('ad'), eposta: al('eposta'), telefon: al('telefon'), konular: v.getAll('konular'), teklif: !!v.get('teklif'), aciklama: notluAciklama.length <= 5000 ? notluAciklama : aciklama, web: al('web'), dosyalar }) });
       const s = await y.json(); if (!s.tamam) throw Object.assign(new Error(), { kod: s.hata });
       const k = document.querySelector('#gonderildi'); f.hidden = true; k.hidden = false; k.focus();
     } catch (h) {

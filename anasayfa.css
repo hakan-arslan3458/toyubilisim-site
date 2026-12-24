@@ -50,3 +50,38 @@ h1{font-size:36px;line-height:1.15}h2{font-size:32px}h3{font-size:21px;line-heig
 .sozler{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:56px;padding-top:32px;border-top:1px solid var(--cizgi)}.sozler p{margin-top:8px;font-size:17px;color:var(--soluk)}
 .soz .araclar{font-size:15px;margin:22px 0 0}.araclar a{color:#fff}
 @media (max-width:1359px){.fark{column-gap:40px}.fsonuc b{font-size:31px}.fsonuc .dugme{font-size:15px;padding:12px 15px}}
+
+/* Ana sayfa: grafikler ve rapor bağımsız kutular halinde ekrana sığar. */
+@media(max-width:1320px){
+ .yanbas{gap:40px}.fark{gap:16px 32px}.falan{gap:16px}.fsonuc b{font-size:30px}
+ .tanit{gap:36px}.sondurum{gap:40px}.teslim>.bolum{gap:40px}.rakamlar{gap:24px}
+ .hizmetler{gap:28px 24px}.surec{gap:24px}.sozler{gap:28px}
+}
+@media(max-width:1000px){
+ .bolum{padding-block:56px}.yanbas{grid-template-columns:1fr;gap:12px;margin-bottom:24px}
+ .kapakli .anakapak{padding-top:30px}.kapakli .anakapak h1{max-width:18em}.kapakli .anakapak p{max-width:38em}
+ .fark{grid-template-columns:1fr;gap:16px;padding-block:26px}.fsonuc{justify-content:flex-start;gap:22px;align-items:center}
+ .falan{gap:20px}.fsonuc b{font-size:32px;white-space:normal;overflow-wrap:anywhere}
+ .hizmetler{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}.hizmetler a,.hizmetler a:nth-child(4n+1),.hizmetler a:nth-child(4n){grid-column:auto}.hizmetler figure{height:185px}
+ .teslim>.bolum,.tanit,.sondurum{grid-template-columns:1fr;gap:28px}
+ .rapor{min-width:0;padding:22px}.rapor table{min-width:530px}
+ .surec{gap:24px;grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;margin-top:26px}.surec li{padding:18px 0 0 24px;border-top:2px solid var(--murekkep)}.surec li::before{top:-11px;left:0;width:18px;height:18px;border-width:4px}
+ .sozler{gap:24px;margin-top:38px}.kapanis svg{right:0;width:280px;opacity:.45}
+ .rakamlar{gap:30px}.rakamlar>div{flex:1;min-width:0}.rakamlar dd{font-size:30px}
+}
+@media(max-width:700px){
+ h1{font-size:32px}h2{font-size:27px}h3{font-size:20px}
+ .bolum{padding-block:42px}.sss{padding-top:42px}
+ .kapakli .anakapak{padding-block:26px}.anakapak .dugme{margin-top:18px}
+ .kapakli .anakapak h1{font-size:32px}.kapakli .anakapak p{font-size:17px}
+ .fark{padding-block:26px;gap:20px}.fark h2{font-size:24px}.falan{grid-template-columns:1fr;gap:13px;margin-top:16px}.falan label{font-size:15px}.falan input{font-size:18px;min-height:44px}.falan span{font-size:14px}.falan span input{flex:1;min-width:0}.fsonuc{display:grid;gap:12px}.fsonuc b{font-size:32px}.fsonuc .dugme{justify-self:start}.fark>small{font-size:13px;line-height:1.5}
+ .hizmetler{grid-template-columns:1fr;gap:32px}.hizmetler figure{height:clamp(160px,48vw,215px);margin-bottom:12px}.hizmetler p{font-size:16px}.hizmetler .kisi{font-size:15px}
+ .teslim>.bolum{gap:22px}.tsol p,.tsol li{font-size:16px}.rapor{padding:16px}.rapor figcaption{align-items:start;flex-direction:column;gap:4px}.rapor figcaption b{font-size:19px}.rapor figcaption span{font-size:13px}.rapor table{min-width:510px;font-size:14px}
+ .surec{grid-template-columns:1fr;gap:0;border:0;margin:22px 0 0;padding-left:12px}.surec li{border-top:0;border-left:3px solid var(--murekkep);padding:0 0 25px 22px}.surec li:last-child{padding-bottom:0}.surec li::before{left:-11px;top:2px;width:18px;height:18px}.surec p{margin-top:6px}
+ .sozler{grid-template-columns:1fr;gap:23px;margin-top:30px;padding-top:25px}.sozler p{font-size:16px}
+ .soz h2{font-size:29px}.soz p{font-size:16px;line-height:1.55}.tanit{gap:22px}.gkbas h3,.gunsec button{font-size:14px}.gunsec{gap:12px}.gunduz{height:150px}.sut>div{margin-inline:1px}
+ .okuma{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));white-space:normal;gap:7px 12px;font-size:13px}.okuma b{grid-column:1/-1}.okuma i{margin-right:5px;width:9px;height:9px}
+ .ayar{grid-template-columns:1fr;gap:10px}.ayar label{font-size:15px}.ayar input{height:32px}.ayar small{margin-top:0}
+ .sondurum{padding-block:30px;gap:28px}.sondurum h2{font-size:22px}.rakamlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.rakamlar dd{font-size:clamp(23px,6vw,29px)}.rakamlar small{display:block;font-size:13px}.rakamlar dt{font-size:13px}.aylar{gap:3px}.aylar div{min-width:0;font-size:10px}.aylar i{margin-bottom:4px}
+ .kapanis{padding-block:38px}.kapanis h2{font-size:28px}.kapanis p{font-size:16px}.kapanis svg{right:-75px;width:250px;opacity:.2}.alt{padding-block:38px 30px}
+}

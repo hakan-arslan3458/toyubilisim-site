@@ -39,6 +39,17 @@ function farkYaz(){
  const [m,e,y]=F.map(x=>{const v=oku(x.value);x.setAttribute('aria-invalid',!(v>0&&v<=1e6));return v>0&&v<=1e6?v:NaN}),yaz=(a,c,d)=>{$('#fad').textContent=a;$('#fyil').textContent=c;$('#fay').textContent=d};
  if([m,e,y].some(isNaN))return yaz('Yıllık fark','–','Üç kutuya da sayı yazın.');
  if(e<100||y<100)return yaz('Yıllık fark','–','Fiyatı TL/MWh yazın: kWh fiyatı × 1.000');
- const a=Math.round(m*(e-y));
- a?yaz(a>0?ornek+(ornek?'yıllık kazanç':'Yıllık kazanç'):'Teklif yılda daha pahalı',b(Math.abs(a)*12)+' TL',`Ayda ${b(Math.abs(a))} TL`):yaz('Yıllık fark','0 TL','İki fiyat arasında fark yok.')}
+ const a=m*(e-y);
+ a?yaz(a>0?ornek+(ornek?'yıllık tahmini kazanç':'Yıllık tahmini kazanç'):'Teklif yılda daha pahalı',b(Math.abs(a)*12)+' TL',`Ayda ${b(Math.abs(a))} TL ${a>0?'avantaj':'ek maliyet'}`):yaz('Yıllık fark','0 TL','İki fiyat arasında fark yok.')}
 F.forEach(x=>x.addEventListener('input',()=>{ornek='';farkYaz()}));$('#fark').addEventListener('submit',e=>e.preventDefault());farkYaz();
+
+// Sonuçları URL'ye yazmayız. Ziyaretçi formdaki özeti göndermeden önce düzenleyebilir.
+$('#fark-teklif').addEventListener('click', () => {
+  try {
+    sessionStorage.removeItem('toyu-teklif-onizleme');
+    const [tuketim, mevcut, yeni] = F.map(x => oku(x.value));
+    if ([tuketim, mevcut, yeni].every(v => Number.isFinite(v) && v > 0 && v <= 1e6) && mevcut >= 100 && yeni >= 100) {
+      sessionStorage.setItem('toyu-teklif-onizleme', JSON.stringify({ tuketim, mevcut, yeni, zaman: Date.now() }));
+    }
+  } catch (_) { /* Depolama kapalı olsa da bağlantı teklif formuna gider. */ }
+});
