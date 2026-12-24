@@ -91,7 +91,7 @@ button.dugme{border:0;font-family:"DM Sans",Arial,sans-serif;cursor:pointer}butt
 /* piyasa verileri */
 .piyasa section{margin-top:80px}.piyasa h2{font-size:32px;margin-bottom:24px}
 .ozet{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:48px}.ozet>div{border-top:3px solid var(--murekkep);padding-top:18px}
-.ozet dt{font-weight:600;font-size:17px}.ozet dd{font:700 40px/1.3 Poppins,Arial,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.ozet dd small{font:500 17px "DM Sans",Arial,sans-serif;letter-spacing:0}.ozet p{color:var(--soluk);font-size:16px;line-height:1.5}
+.ozet dt{font-weight:600;font-size:17px}.ozet dd{font:700 40px/1.3 Poppins,Arial,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.ozet dd small{font:500 17px "DM Sans",Arial,sans-serif;letter-spacing:0}.ozet p{color:var(--soluk);font:400 16px/1.5 "DM Sans",Arial,sans-serif;letter-spacing:normal;white-space:normal}
 .pbas{display:flex;justify-content:space-between;align-items:baseline}.acar{display:flex;gap:24px;font-weight:600;font-size:16px}.acar i{display:inline-block;width:14px;height:14px;margin-right:8px}
 .piyasa i.o{background:#9db2ca}.piyasa i.b{background:var(--gunes)}
 .pgrafik{display:flex;gap:18px;height:340px}.olcek{display:flex;flex-direction:column;justify-content:space-between;text-align:right;font-size:14px;color:var(--soluk);margin-block:-10px 20px;font-variant-numeric:tabular-nums}
