@@ -12,7 +12,7 @@
 .uz-card:hover{box-shadow:0 8px 24px #0f30571c;border-color:#8ba4bd}
 .uz-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
 .uz-card>div{padding:20px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
-.uz-card h3,.uz-textcard h3,.uz-report h3{font-size:21px;line-height:1.3}
+.uz-card h3,.uz-textcard h3,.uz-section .uz-report h2{font-size:21px;line-height:1.3}
 .uz-card p,.uz-textcard p,.uz-report p{color:var(--soluk);margin-top:12px;font-size:17px}
 .uz-card .uz-link{margin-top:auto;padding-top:16px;font-size:16px}
 .uz-textcard{padding:27px;background:#fff;border:1px solid #d4dfeb;border-top:3px solid var(--gunes);border-radius:7px;min-width:0}
@@ -52,5 +52,5 @@
 .uz-section .digerleri{margin-top:20px}
 .uz-section .maddeler{margin-top:16px}
 @media(max-width:1100px){.uz-grid,.uz-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.uz-report{gap:16px;padding:16px}}
-@media(max-width:700px){.uz-section{padding-block:42px}.uz-heading,.uz-report-strip{flex-direction:column;align-items:flex-start;gap:14px}.uz-grid,.uz-project,.uz-steps,.uz-kpis{grid-template-columns:1fr}.uz-report{gap:16px;padding:15px}.uz-report-cover{width:35%;min-width:95px;padding:10px;border-left-width:4px}.uz-report h3{font-size:18px}.uz-textcard{padding:20px}.uz-kpis>div{padding:16px}.uz-note{padding:13px;font-size:15px}.uz-heading p,.uz-report-strip p{font-size:16px}.uz-report-cover b{font-size:13px}.uz-secondary{display:block}.uz-project{gap:20px}}
+@media(max-width:700px){.uz-section{padding-block:42px}.uz-heading,.uz-report-strip{flex-direction:column;align-items:flex-start;gap:14px}.uz-grid,.uz-project,.uz-steps,.uz-kpis{grid-template-columns:1fr}.uz-report{gap:16px;padding:15px}.uz-report-cover{width:35%;min-width:95px;padding:10px;border-left-width:4px}.uz-section .uz-report h2{font-size:18px}.uz-textcard{padding:20px}.uz-kpis>div{padding:16px}.uz-note{padding:13px;font-size:15px}.uz-heading p,.uz-report-strip p{font-size:16px}.uz-report-cover b{font-size:13px}.uz-secondary{display:block}.uz-project{gap:20px}}
 @media(max-width:360px){.uz-report{flex-direction:column;align-items:flex-start}.uz-report-cover{width:120px}.uz-report-copy{width:100%}}
