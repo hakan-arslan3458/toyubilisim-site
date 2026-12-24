@@ -21,7 +21,7 @@ function ciz(){
   a.style.height=px(m)+'px';c.style.bottom=px(m)+'px';c.style.height=px(l-m)+'px';d.style.bottom=px(l)+'px';d.style.height=px(z)+'px';d.style.display=z>0?'':'none'});
  $('#gucyaz').textContent=b(+guc.value,1)+' MWp';$('#tukyaz').textContent=b(+tuk.value)+' MWh';
  const p=k+f?Math.min(99,Math.ceil(f/(k+f)*100-.5)):0,q=Math.round(k/t*100);
- $('#yorum').textContent=guc.value==0?'Güneş santrali yokken bütün tüketim şebekeden karşılanır.':`Güneşten karşılanan tüketim %${q}, `+(p?`o saatte kullanılamayan üretim %${p}.`:'üretimin tamamı kullanılıyor.');
+ $('#yorum').textContent=`Gün toplamı: ${b(t,1)} MWh tüketim. `+(guc.value==0?'Tamamı şebekeden karşılanır.':`%${q} kadarı güneşten karşılanır, `+(p?`üretimin %${p} kadarı aynı saatte kullanılamaz.`:'üretimin tamamı kullanılır.'));
  goster()}
 const git=h=>{dokundu=true;h=Math.max(0,Math.min(23,h));if(h!==sec){sec=h;goster()}};
 for(const o of ['pointermove','pointerdown'])alan.addEventListener(o,e=>{const r=alan.getBoundingClientRect();git(Math.floor((e.clientX-r.left)/r.width*24))});
@@ -31,5 +31,14 @@ $$('.gunsec button').forEach(x=>x.onclick=()=>{gun=x.dataset.gun;$$('.gunsec but
 // Açılışta güneş bir kez doğup öğleye yükselir
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){sec=5;const z=setInterval(()=>{if(dokundu||sec>=12)return clearInterval(z);sec++;goster()},110)}
 ciz();
-// Örnek fatura
-$$('.kagit button').forEach(x=>x.onclick=()=>{$$('.kagit button').forEach(q=>q.setAttribute('aria-pressed',q===x));$$('.aciklama>div').forEach(d=>d.hidden=d.id!=='k-'+x.dataset.k)});
+// Birim fiyat farkı. 3.400 ve 3400 aynı sayıdır, ondalık için virgül kullanılır.
+const oku=s=>{s=s.trim().replace(/\s/g,'');if(/,/.test(s))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return /^\d+(\.\d+)?$/.test(s)?+s:NaN};
+let ornek='Örnek: ';
+const F=['#f1','#f2','#f3'].map($);
+function farkYaz(){
+ const [m,e,y]=F.map(x=>{const v=oku(x.value);x.setAttribute('aria-invalid',!(v>0&&v<=1e6));return v>0&&v<=1e6?v:NaN}),yaz=(a,c,d)=>{$('#fad').textContent=a;$('#fyil').textContent=c;$('#fay').textContent=d};
+ if([m,e,y].some(isNaN))return yaz('Yıllık fark','–','Üç kutuya da sayı yazın.');
+ if(e<100||y<100)return yaz('Yıllık fark','–','Fiyatı TL/MWh yazın: kWh fiyatı × 1.000');
+ const a=Math.round(m*(e-y));
+ a?yaz(a>0?ornek+(ornek?'yıllık kazanç':'Yıllık kazanç'):'Teklif yılda daha pahalı',b(Math.abs(a)*12)+' TL',`Ayda ${b(Math.abs(a))} TL`):yaz('Yıllık fark','0 TL','İki fiyat arasında fark yok.')}
+F.forEach(x=>x.addEventListener('input',()=>{ornek='';farkYaz()}));$('#fark').addEventListener('submit',e=>e.preventDefault());farkYaz();
