@@ -1,7 +1,7 @@
 (() => {
   const f = document.querySelector('#basvuru'); if (!f) return;
   const parametreler = new URLSearchParams(location.search);
-  const kaynaklar = { 'anasayfa': 'Ana sayfa', 'ornek-analizler': 'Örnek analizler' };
+  const kaynaklar = { 'anasayfa': 'Ana sayfa', 'ornek-analizler': 'Örnek analizler', 'raporlar': 'Örnek raporlar', 'enerji-bulteni': 'Enerji bülteni', 'sektorler': 'Sektörel çözümler', 'proje-taahhut': 'Proje ve taahhüt', 'sektor-demir-celik': 'Demir-Çelik ve Metal', 'sektor-tekstil': 'Tekstil ve Boyahane', 'sektor-plastik-ambalaj': 'Plastik ve Ambalaj', 'sektor-gida-soguk-depo': 'Gıda ve Soğuk Hava Depoları' };
   const kaynak = Object.hasOwn(kaynaklar, parametreler.get('kaynak')) ? kaynaklar[parametreler.get('kaynak')] : '';
   const konuDegerleri = {
     tedarik: 'Elektrik tedarik ve tarife optimizasyonu',
@@ -10,8 +10,11 @@
     karbon: 'Karbon ayak izi (kurum veya ürün)',
     skdm: 'SKDM (CBAM) verisi',
     surdurulebilirlik: 'Sürdürülebilirlik raporu, net sıfır, su',
-    belge: 'Yeşil enerji belgeleri veya eğitim'
+    belge: 'Yeşil enerji belgeleri veya eğitim', proje: 'Proje ve taahhüt'
   };
+  const sektorMap = {"sektor-demir-celik": "Demir-Çelik ve Metal", "sektor-tekstil": "Tekstil ve Boyahane", "sektor-plastik-ambalaj": "Plastik ve Ambalaj", "sektor-gida-soguk-depo": "Gıda ve Soğuk Hava Depoları"};
+  const sec = f.elements.sektor;
+  if (sec && Object.hasOwn(sektorMap, parametreler.get('kaynak'))) sec.value = sektorMap[parametreler.get('kaynak')];
   const tur = f.querySelector('[name=basvuru_turu][value=analiz]');
   const belgeler = f.querySelector('.dosya-detay');
   const niyet = parametreler.get('talep');
@@ -69,7 +72,7 @@
       for (const tur of ['fatura', 'tuketim']) for (const d of secili[tur]) dosyalar.push({ tur, ad: d.name, veri: await oku(d) });
       const turNotu = (al('basvuru_turu') === 'gorusme' ? 'Talep türü: Ön görüşme' : 'Talep türü: Detaylı analiz / teklif');
       const aciklama = al('aciklama');
-      const notluAciklama = turNotu + (kaynak ? '\nBaşvuru kaynağı: ' + kaynak : '') + (aciklama ? '\n\n' + aciklama : '');
+      const notluAciklama = turNotu + (kaynak ? '\nBaşvuru kaynağı: ' + kaynak : '') + (al('sektor') ? '\nSektör: ' + al('sektor') : '') + (aciklama ? '\n\n' + aciklama : '');
       const y = await fetch(f.dataset.adres, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
         firma: al('firma'), ad: al('ad'), eposta: al('eposta'), telefon: al('telefon'), konular: v.getAll('konular'), teklif: !!v.get('teklif'), aciklama: notluAciklama.length <= 5000 ? notluAciklama : aciklama, web: al('web'), dosyalar }) });
       const s = await y.json(); if (!s.tamam) throw Object.assign(new Error(), { kod: s.hata });
