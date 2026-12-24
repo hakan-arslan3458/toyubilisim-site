@@ -1,6 +1,8 @@
 (() => {
   const f = document.querySelector('#basvuru'); if (!f) return;
   const parametreler = new URLSearchParams(location.search);
+  const kaynaklar = { 'anasayfa': 'Ana sayfa', 'hesaplayici': 'Birim fiyat hesaplayıcısı', 'enerji-paneli': 'Enerji kontrol merkezi', 'ornek-analizler': 'Örnek analizler' };
+  const kaynak = Object.hasOwn(kaynaklar, parametreler.get('kaynak')) ? kaynaklar[parametreler.get('kaynak')] : '';
   const konuDegerleri = {
     tedarik: 'Elektrik tedarik ve tarife optimizasyonu',
     verimlilik: 'Enerji verimliliği',
@@ -43,6 +45,18 @@
       }
     }
   } catch (_) { /* Önizleme yoksa müşteri formu elle doldurabilir. */ }
+  try {
+    const ham = sessionStorage.getItem('toyu-panel-onizleme');
+    sessionStorage.removeItem('toyu-panel-onizleme');
+    if (niyet === 'teklif' && parametreler.get('kaynak') === 'enerji-paneli' && ham) {
+      const veri = JSON.parse(ham);
+      if (typeof veri.summary === 'string' && veri.summary.length <= 2000 &&
+          Number.isFinite(veri.time) && Date.now() - veri.time >= 0 && Date.now() - veri.time < 15 * 60 * 1000) {
+        f.elements.aciklama.value = veri.summary;
+        document.querySelector('#teklif-onizleme').hidden = false;
+      }
+    }
+  } catch (_) { /* Önizleme yoksa form elle doldurulabilir. */ }
   const MB = 1048576, SINIR = 20 * MB, ADET = 15;
   const IZIN = { fatura: ['pdf', 'jpg', 'jpeg', 'png', 'heic'], tuketim: ['xlsx', 'xls', 'csv'] };
   const secili = { fatura: [], tuketim: [] }, durum = f.querySelector('.durum'), dugme = f.querySelector('[type=submit]');
@@ -87,7 +101,7 @@
       for (const tur of ['fatura', 'tuketim']) for (const d of secili[tur]) dosyalar.push({ tur, ad: d.name, veri: await oku(d) });
       const turNotu = (al('basvuru_turu') === 'gorusme' ? 'Talep türü: Ön görüşme' : 'Talep türü: Detaylı analiz / teklif');
       const aciklama = al('aciklama');
-      const notluAciklama = turNotu + (aciklama ? '\n\n' + aciklama : '');
+      const notluAciklama = turNotu + (kaynak ? '\nBaşvuru kaynağı: ' + kaynak : '') + (aciklama ? '\n\n' + aciklama : '');
       const y = await fetch(f.dataset.adres, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
         firma: al('firma'), ad: al('ad'), eposta: al('eposta'), telefon: al('telefon'), konular: v.getAll('konular'), teklif: !!v.get('teklif'), aciklama: notluAciklama.length <= 5000 ? notluAciklama : aciklama, web: al('web'), dosyalar }) });
       const s = await y.json(); if (!s.tamam) throw Object.assign(new Error(), { kod: s.hata });
@@ -98,4 +112,7 @@
       dugme.disabled = false; dugme.textContent = 'Gönder';
     }
   });
+  /* Yalnızca güvenli JS gönderim akışı hazır olduğunda formu göster. */
+  f.hidden = false;
+  const yukleniyor = document.querySelector('#form-yukleniyor'); if (yukleniyor) yukleniyor.hidden = true;
 })();
