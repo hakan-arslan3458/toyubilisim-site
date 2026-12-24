@@ -84,6 +84,6 @@
     }
   });
   /* Yalnızca güvenli JS gönderim akışı hazır olduğunda formu göster. */
-  f.hidden = false;
+  f.hidden = false; dugme.disabled = false;
   const yukleniyor = document.querySelector('#form-yukleniyor'); if (yukleniyor) yukleniyor.hidden = true;
 })();
