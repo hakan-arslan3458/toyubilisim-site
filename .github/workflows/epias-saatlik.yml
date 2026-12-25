@@ -3,27 +3,32 @@ on:
   schedule:
     - cron: '0 12 * * *' # 15:00 Türkiye saati (UTC+3)
   workflow_dispatch:
+    inputs:
+      tum_arsiv:
+        type: boolean
+        default: true
+        description: Mevcut tüm aylık dönemlerin saatlik arşivini getir
 permissions:
   contents: write
   pages: write
 concurrency: veri
 jobs:
   saatlik:
-    if: ${{ vars.EPIAS_YAYIN_ONAYI == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - name: EPİAŞ saatlik PTF verisini al
         env:
           EPIAS_USERNAME: ${{ secrets.EPIAS_USERNAME }}
           EPIAS_PASSWORD: ${{ secrets.EPIAS_PASSWORD }}
+          TUM_ARSIV: ${{ inputs.tum_arsiv || false }}
         run: python3 arac/epias_saatlik.py
       - name: Doğrulanmış veriyi yayınla
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add piyasa.html saatlik-ptf.json saatlik-ptf.csv
+          git add piyasa.html saatlik-ptf.json saatlik-ptf.csv ptf-saatlik/
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

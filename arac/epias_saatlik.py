@@ -1,4 +1,5 @@
 """Fetch only public-market day-ahead hourly PTF; no account/session data published."""
+import calendar
 import csv
 import datetime as dt
 import io
@@ -107,6 +108,79 @@ def publish(days, update, root=ROOT):
     (root / "saatlik-ptf.csv").write_text(buffer.getvalue(),encoding="utf-8")
     path.write_text(new_html,encoding="utf-8")
 
+def range_data(token, first, last):
+    start = dt.datetime.combine(first, dt.time.min, TZ)
+    end = dt.datetime.combine(last, dt.time(23,59,59), TZ)
+    payload = json.dumps({"startDate":start.isoformat(),"endDate":end.isoformat(),
+                          "page":{"number":1,"size":1000,"sort":{"direction":"ASC","field":"date"}}}).encode()
+    data = json.loads(post(MCP,payload,{"Content-Type":"application/json","Accept":"application/json","TGT":token},200))
+    items = data["items"]
+    grouped = {}
+    for item in items:
+        day = dt.datetime.fromisoformat(item["date"]).astimezone(TZ).date()
+        grouped.setdefault(day,[]).append(item)
+    out = {}
+    for i in range((last-first).days+1):
+        day = first + dt.timedelta(days=i)
+        out[day.isoformat()] = normalized(grouped.get(day,[]),day)
+    return out
+
+def month_bounds(key):
+    year, month = map(int,key.split("-"))
+    return dt.date(year,month,1), dt.date(year,month,calendar.monthrange(year,month)[1])
+
+def archive_write(root, days, update):
+    folder = root / "ptf-saatlik"
+    folder.mkdir(exist_ok=True)
+    for key in sorted({d[:7] for d in days}):
+        path = folder / (key+".json")
+        old = json.loads(path.read_text(encoding="utf-8"))["gunler"] if path.exists() else {}
+        old.update({d:p for d,p in days.items() if d.startswith(key)})
+        old = dict(sorted(old.items()))
+        dataset = {"kaynak":"EPİAŞ Şeffaflık Platformu","birim":"TL/MWh","zamanDilimi":"Europe/Istanbul","sonBasariliGuncelleme":update,"gunler":old}
+        path.write_text(json.dumps(dataset,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+        buffer = io.StringIO()
+        writer = csv.writer(buffer)
+        writer.writerow(["tarih","saat_tsi","ptf_tl_mwh"])
+        for day, prices in old.items():
+            for hour, price in enumerate(prices):
+                writer.writerow([day,f"{hour:02}:00",price])
+        (folder / (key+".csv")).write_text(buffer.getvalue(),encoding="utf-8")
+
+def archive_missing(root, key, last):
+    first, _ = month_bounds(key)
+    path = root / "ptf-saatlik" / (key+".json")
+    known = json.loads(path.read_text(encoding="utf-8"))["gunler"] if path.exists() else {}
+    return [first+dt.timedelta(days=i) for i in range((last-first).days+1)
+            if (first+dt.timedelta(days=i)).isoformat() not in known]
+
+def refresh_archive(token,today,update,root=ROOT):
+    # Only published market months and the current month; never account-specific data.
+    monthly = json.loads((root/"piyasa.json").read_text(encoding="utf-8"))["ptf"]
+    current = today.strftime("%Y-%m")
+    keys = sorted(set(monthly)|{current},reverse=True)
+    budget = len(keys) if os.getenv("TUM_ARSIV")=="true" else 3
+    count = failures = 0
+    for key in keys:
+        first,last = month_bounds(key)
+        last = min(last,today)
+        if last < first:
+            continue
+        missing = archive_missing(root,key,last)
+        if not missing:
+            continue
+        if count >= budget:
+            break
+        count += 1
+        try:
+            # One request per month, with exact full-day completeness verification.
+            days = range_data(token,missing[0],missing[-1])
+            archive_write(root,days,update)
+        except Exception:
+            failures += 1
+            print("Arşiv dönemi alınamadı: "+key+"; mevcut veriler korundu.",file=sys.stderr)
+    print(f"Arşiv: {count-failures} dönem tamamlandı, {failures} dönem daha sonra tekrar denenecek.")
+
 def main():
     user, password = os.getenv("EPIAS_USERNAME"), os.getenv("EPIAS_PASSWORD")
     if not user or not password:
@@ -114,7 +188,10 @@ def main():
     today = dt.datetime.now(TZ).date()
     token = login(user,password)
     days = {day.isoformat():fetch_day(token,day) for day in (today,today+dt.timedelta(days=1))}
-    publish(days,dt.datetime.now(TZ).isoformat(timespec="seconds"))
+    update=dt.datetime.now(TZ).isoformat(timespec="seconds")
+    publish(days,update)
+    archive_write(ROOT,days,update)
+    refresh_archive(token,today,update)
     print("Bugün ve yarın için 48 saatlik PTF doğrulandı.")
 
 if __name__ == "__main__":
