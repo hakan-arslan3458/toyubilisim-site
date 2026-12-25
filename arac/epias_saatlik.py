@@ -187,17 +187,28 @@ def main():
         raise RuntimeError("EPİAŞ GitHub Actions Secrets eksik.")
     today = dt.datetime.now(TZ).date()
     token = login(user,password)
-    days = {day.isoformat():fetch_day(token,day) for day in (today,today+dt.timedelta(days=1))}
+    print("EPİAŞ API oturumu başarıyla açıldı.",flush=True)
+    days = {today.isoformat():fetch_day(token,today)}
+    print("Bugünün 24 saatlik PTF verisi doğrulandı.",flush=True)
+    tomorrow = today+dt.timedelta(days=1)
+    try:
+        days[tomorrow.isoformat()] = fetch_day(token,tomorrow)
+    except Exception:
+        # Before day-ahead market results are finalized, tomorrow may be unavailable.
+        # Only today's verified hours are published. Scheduled 15:00 run retries.
+        print("Yarının kesin PTF verisi henüz alınamadı; tahmini fiyat gösterilmiyor.",file=sys.stderr,flush=True)
     update=dt.datetime.now(TZ).isoformat(timespec="seconds")
     publish(days,update)
     archive_write(ROOT,days,update)
     refresh_archive(token,today,update)
-    print("Bugün ve yarın için 48 saatlik PTF doğrulandı.")
+    print(f"{len(days)*24} saatlik güncel PTF doğrulandı.")
 
 if __name__ == "__main__":
     try:
         main()
-    except Exception:
-        # Never echo raw upstream content, credentials, tokens, or exception details.
+    except Exception as exc:
+        # Only log our predefined HTTP status; never echo raw upstream content or credentials.
+        safe_status = re.fullmatch(r"EPİAŞ HTTP (\d{3}); veri değiştirilmedi\.",str(exc)) if isinstance(exc,RuntimeError) else None
+        if safe_status: print("EPİAŞ HTTP durumu: "+safe_status.group(1),file=sys.stderr)
         print("EPİAŞ saatlik PTF alımı başarısız. Son başarılı yayın korunuyor.",file=sys.stderr)
         sys.exit(1)
