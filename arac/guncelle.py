@@ -26,7 +26,14 @@ def ptf_oku(pdf, y, a):
     return d
 
 def ptf(v, bugun):
-    y, a = map(int, max(v['ptf']).split('-')); y, a = sonraki(y, a)
+    # Tamamlanmış ayların raporunu yeniden kontrol et: son aya ait panel ön verisi,
+    # rapor yayımlandığında o ayın atlanmasına neden olmamalı.
+    kapali = f'{bugun.year}-{bugun.month:02}'
+    eksik_aylar = sorted(k for k, d in v['ptf'].items() if k < kapali and d.get('kismi'))
+    if eksik_aylar:
+        y, a = map(int, eksik_aylar[0].split('-'))
+    else:
+        y, a = map(int, max(v['ptf']).split('-')); y, a = sonraki(y, a)
     while (y, a) < (bugun.year, bugun.month):
         for k in (sonraki(y, a), sonraki(*sonraki(y, a))):
             try: pdf = indir(f'https://www.epias.com.tr/wp-content/uploads/{k[0]}/{k[1]:02}/{AYLAR[a-1]}-{y}-Elektrik-Piyasalari-Raporu.pdf'); break

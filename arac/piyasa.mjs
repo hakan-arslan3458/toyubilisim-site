@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {baslikla} from './baslik.mjs';
+import {writeSeo} from './piyasa-seo.mjs';
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const k=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const n=x=>x==null?'<span class="yok">–</span>':x.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -9,8 +10,8 @@ const ayAd=a=>AY[+a.slice(5)-1]+' '+a.slice(0,4), gun=t=>`${+t.slice(8)} ${AY[+t
 /** Arama sonuçlarında görünen başlık ve açıklama; en son tamamlanan aya göre değişir. */
 export function ust(v){
  const a=Object.keys(v.ptf).filter(a=>!v.ptf[a].kismi).sort().at(-1),g=v.yekdemGerceklesen[a];
- return {baslik:`PTF ve YEKDEM Fiyatları ${ayAd(a)} | Toyu Bilişim`,aciklama:`${ayAd(a)} PTF ortalaması ${n(v.ptf[a].a)} TL/MWh${g!=null?`, gerçekleşen YEKDEM ${n(g)} TL/MWh`:''}. Aylık PTF tablosu ve EPDK YEKDEM tahminleri.`}}
-const veriSeti=v=>`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Dataset',name:'Türkiye aylık PTF ve YEKDEM değerleri',description:'Türkiye elektrik piyasasında aylık ortalama Piyasa Takas Fiyatı (PTF), EPDK YEKDEM birim maliyeti tahminleri ve gerçekleşen YEKDEM birim maliyeti, TL/MWh.',url:'https://www.toyubilisim.com.tr/piyasa.html',inLanguage:'tr',temporalCoverage:Object.keys(v.ptf).sort()[0]+'/..',spatialCoverage:'Türkiye',dateModified:v.guncel,isAccessibleForFree:true,isBasedOn:['https://www.epias.com.tr/','https://www.resmigazete.gov.tr/'],creator:{'@type':'Organization',name:'Toyu Bilişim',url:'https://www.toyubilisim.com.tr/'},distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:'https://www.toyubilisim.com.tr/piyasa.json'}}).replace(/</g,'\\u003c')}</script>`;
+ return {baslik:`PTF ve YEKDEM Fiyatları ${ayAd(a)} | TOYU`,aciklama:`${ayAd(a)} PTF ortalaması ${n(v.ptf[a].a)} TL/MWh${g!=null?`, gerçekleşen YEKDEM ${n(g)} TL/MWh`:''}. Aylık PTF tablosu ve EPDK YEKDEM tahminleri.`}}
+const veriSeti=v=>`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'Dataset',name:'Türkiye aylık PTF ve YEKDEM değerleri',description:'Türkiye elektrik piyasasında aylık ortalama Piyasa Takas Fiyatı (PTF), EPDK YEKDEM birim maliyeti tahminleri ve gerçekleşen YEKDEM birim maliyeti, TL/MWh.',url:'https://www.toyubilisim.com.tr/piyasa.html',inLanguage:'tr',temporalCoverage:Object.keys(v.ptf).sort()[0]+'/..',spatialCoverage:'Türkiye',dateModified:v.guncel,isAccessibleForFree:true,isBasedOn:['https://www.epias.com.tr/','https://www.resmigazete.gov.tr/'],creator:{'@type':'Organization',name:'Toyu Bilişim',url:'https://www.toyubilisim.com.tr/'},distribution:[{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:'https://www.toyubilisim.com.tr/piyasa.json'},{'@type':'DataDownload',encodingFormat:'text/csv',contentUrl:'https://www.toyubilisim.com.tr/ptf-yekdem-verileri.csv'}]}).replace(/</g,'\\u003c')}</script>`;
 export function icerik(v,bugun=new Date(Date.now()+108e5).toISOString().slice(0,7)){
  const not=a=>a>=bugun?'ay sürüyor':'kesinleşmedi';
  const son=Object.keys(v.ptf).sort().at(-1),yil=+son.slice(0,4),P=v.ptf,G=v.yekdemGerceklesen;
@@ -51,4 +52,4 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
  fs.writeFileSync(hf,hh.replace(/<!--haber-->[\s\S]*<!--\/haber-->/,()=>`<!--haber-->${haberler(v)}<!--/haber-->`));
  const i=new URL('index.html',kok),e=fs.readFileSync(i,'utf8');if(!e.includes('<!--/ozet-->'))throw new Error('Ana sayfada işaretli bölüm bulunamadı');
  fs.writeFileSync(i,e.replace(/<!--ozet-->[\s\S]*<!--\/ozet-->/,()=>`<!--ozet-->${ozet(v)}<!--/ozet-->`));
- const s=new URL('sitemap.xml',kok);fs.writeFileSync(s,fs.readFileSync(s,'utf8').replace(/(piyasa\.html<\/loc><lastmod>)[^<]*/,(_,a)=>a+v.guncel).replace(/(haberler\.html<\/loc><lastmod>)[^<]*/,(_,a)=>a+v.haberler[0].tarih))}
+ const s=new URL('sitemap.xml',kok);fs.writeFileSync(s,fs.readFileSync(s,'utf8').replace(/(piyasa\.html<\/loc><lastmod>)[^<]*/,(_,a)=>a+[v.guncel,'2026-12-25'].sort().at(-1)).replace(/(haberler\.html<\/loc><lastmod>)[^<]*/,(_,a)=>a+v.haberler[0].tarih));writeSeo(kok,v)}
