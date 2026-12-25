@@ -73,8 +73,8 @@ def normalized(items, day):
 
 def fetch_day(token, day):
     start = dt.datetime.combine(day, dt.time.min, TZ)
-    end = dt.datetime.combine(day, dt.time(23,59,59), TZ)
-    request = json.dumps({"startDate":start.isoformat(),"endDate":end.isoformat()}).encode()
+    end = dt.datetime.combine(day, dt.time.min, TZ)
+    request = json.dumps({"startDate":start.isoformat(),"endDate":end.isoformat(),"page":{"number":1,"size":24,"sort":{"direction":"ASC","field":"date"}}}).encode()
     data = json.loads(post(MCP, request, {"Content-Type":"application/json","Accept":"application/json","TGT":token}, 200))
     return normalized(data["items"], day)
 
@@ -110,9 +110,9 @@ def publish(days, update, root=ROOT):
 
 def range_data(token, first, last):
     start = dt.datetime.combine(first, dt.time.min, TZ)
-    end = dt.datetime.combine(last, dt.time(23,59,59), TZ)
+    end = dt.datetime.combine(last, dt.time.min, TZ)
     payload = json.dumps({"startDate":start.isoformat(),"endDate":end.isoformat(),
-                          "page":{"number":1,"size":1000,"sort":{"direction":"ASC","field":"date"}}}).encode()
+                          "page":{"number":1,"size":((last-first).days+1)*24,"sort":{"direction":"ASC","field":"date"}}}).encode()
     data = json.loads(post(MCP,payload,{"Content-Type":"application/json","Accept":"application/json","TGT":token},200))
     items = data["items"]
     grouped = {}
