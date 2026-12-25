@@ -1,0 +1,32 @@
+name: EPİAŞ saatlik PTF
+on:
+  schedule:
+    - cron: '0 12 * * *' # 15:00 Türkiye saati (UTC+3)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: veri
+jobs:
+  saatlik:
+    if: ${{ vars.EPIAS_YAYIN_ONAYI == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - name: EPİAŞ saatlik PTF verisini al
+        env:
+          EPIAS_USERNAME: ${{ secrets.EPIAS_USERNAME }}
+          EPIAS_PASSWORD: ${{ secrets.EPIAS_PASSWORD }}
+        run: python3 arac/epias_saatlik.py
+      - name: Doğrulanmış veriyi yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add piyasa.html saatlik-ptf.json saatlik-ptf.csv
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'EPİAŞ saatlik PTF verilerini güncelle'
+          git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
