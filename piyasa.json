@@ -164,6 +164,12 @@
  },
  "haberler": [
   {
+   "baslik": "EMO elektrik fatura şokuna karşı uyardı",
+   "url": "https://www.enerjigunlugu.net/emo-elektrik-fatura-sokuna-karsi-uyardi-71155h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-26"
+  },
+  {
    "baslik": "EPDK dört enerji piyasasında cezaları yüzde 27,83 artırdı",
    "url": "https://yesilhaber.net/epdk-2027-enerji-piyasalari-para-cezalari/",
    "kaynak": "Yeşil Haber",
@@ -224,12 +230,6 @@
    "tarih": "2026-12-25"
   },
   {
-   "baslik": "EPDK’den ilerleme raporunu vermeyen elektrik şirketlerine ceza uyarısı",
-   "url": "https://www.enerjigunlugu.net/epdkden-ilerleme-raporunu-vermeyen-elektrik-sirketlerine-ceza-uyarisi-71153h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-25"
-  },
-  {
    "baslik": "Esan elektrik tüketiminin yarısını güneş enerjisi ile karşılayabilecek",
    "url": "https://yesilekonomi.com/esan-elektrik-tuketiminin-yarisini-gunes-enerjisi-ile-karsilayabilecek/",
    "kaynak": "Yeşil Ekonomi",
@@ -238,6 +238,12 @@
  ],
  "yekdemTahminElle": {},
  "haberOto": [
+  {
+   "baslik": "EMO elektrik fatura şokuna karşı uyardı",
+   "url": "https://www.enerjigunlugu.net/emo-elektrik-fatura-sokuna-karsi-uyardi-71155h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-26"
+  },
   {
    "baslik": "EPDK dört enerji piyasasında cezaları yüzde 27,83 artırdı",
    "url": "https://yesilhaber.net/epdk-2027-enerji-piyasalari-para-cezalari/",
@@ -470,12 +476,6 @@
    "baslik": "Ofis Yem’in Sungurlu GES’i üretime geçti: 4,4 milyon kWh öngörüsü",
    "url": "https://yesilhaber.net/ofis-yem-sungurlu-ges-uretim/",
    "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-18"
-  },
-  {
-   "baslik": "SKDM İşletmeci Emisyon Raporu Şablonu yayımlandı",
-   "url": "https://yesilekonomi.com/skdm-isletmeci-emisyon-raporu-sablonu-yayimlandi/",
-   "kaynak": "Yeşil Ekonomi",
    "tarih": "2026-12-18"
   }
  ],
