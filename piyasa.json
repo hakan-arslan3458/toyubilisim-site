@@ -164,6 +164,12 @@
  },
  "haberler": [
   {
+   "baslik": "Elektrikte serbest tüketici limiti 300 kWh’ye iniyor, kimler tedarikçi seçebilir?",
+   "url": "https://yesilhaber.net/serbest-tuketici-limiti-2027-300-kwh/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-27"
+  },
+  {
    "baslik": "EMO elektrik fatura şokuna karşı uyardı",
    "url": "https://www.enerjigunlugu.net/emo-elektrik-fatura-sokuna-karsi-uyardi-71155h.htm",
    "kaynak": "Enerji Günlüğü",
@@ -224,12 +230,6 @@
    "tarih": "2026-12-25"
   },
   {
-   "baslik": "2027 YEKDEM listesinde 36 depolamalı santralden 33’ü kaldı",
-   "url": "https://yesilhaber.net/2027-yekdem-nihai-listesi-aksaray-ges/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-25"
-  },
-  {
    "baslik": "Esan elektrik tüketiminin yarısını güneş enerjisi ile karşılayabilecek",
    "url": "https://yesilekonomi.com/esan-elektrik-tuketiminin-yarisini-gunes-enerjisi-ile-karsilayabilecek/",
    "kaynak": "Yeşil Ekonomi",
@@ -238,6 +238,12 @@
  ],
  "yekdemTahminElle": {},
  "haberOto": [
+  {
+   "baslik": "Elektrikte serbest tüketici limiti 300 kWh’ye iniyor, kimler tedarikçi seçebilir?",
+   "url": "https://yesilhaber.net/serbest-tuketici-limiti-2027-300-kwh/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-27"
+  },
   {
    "baslik": "EMO elektrik fatura şokuna karşı uyardı",
    "url": "https://www.enerjigunlugu.net/emo-elektrik-fatura-sokuna-karsi-uyardi-71155h.htm",
@@ -471,17 +477,11 @@
    "url": "https://yesilhaber.net/turk-altin-baskale-ges-devri/",
    "kaynak": "Yeşil Haber",
    "tarih": "2026-12-18"
-  },
-  {
-   "baslik": "Ofis Yem’in Sungurlu GES’i üretime geçti: 4,4 milyon kWh öngörüsü",
-   "url": "https://yesilhaber.net/ofis-yem-sungurlu-ges-uretim/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-18"
   }
  ],
  "haberPanel": {
   "ekle": [],
   "gizle": []
  },
- "haberKontrol": "2026-12-26"
+ "haberKontrol": "2026-12-27"
 }
