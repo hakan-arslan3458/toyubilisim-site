@@ -164,6 +164,18 @@
  },
  "haberler": [
   {
+   "baslik": "Enerji Bakanlığı’ndan bir Balıkesir ve Kütahya’da RES hazırlığı daha",
+   "url": "https://www.enerjigunlugu.net/enerji-bakanligindan-bir-balikesir-ve-kutahyada-res-hazirligi-daha-71172h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-28"
+  },
+  {
+   "baslik": "EPİAŞ, Gün İçi Piyasası işlemlerine 19.30’da ara verecek",
+   "url": "https://yesilhaber.net/epias-gun-ici-piyasasi-bakim-28-aralik-2026/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-28"
+  },
+  {
    "baslik": "Elektrikte serbest tüketici limiti 300 kWh’ye iniyor, kimler tedarikçi seçebilir?",
    "url": "https://yesilhaber.net/serbest-tuketici-limiti-2027-300-kwh/",
    "kaynak": "Yeşil Haber",
@@ -200,12 +212,6 @@
    "tarih": "2026-12-25"
   },
   {
-   "baslik": "Cumhurbaşkanlığı, TEİAŞ ve BOTAŞ yatırımlarında gecikmelerin önlenmesini istedi",
-   "url": "https://yesilhaber.net/teias-botas-iletim-yatirimlari-genelgesi/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-25"
-  },
-  {
    "baslik": "Elektrik piyasasında İhlalde ısrar edene katlamalı ceza",
    "url": "https://www.enerjigunlugu.net/elektrik-piyasasinda-ihlalde-israr-edene-katlamali-ceza-71137h.htm",
    "kaynak": "Enerji Günlüğü",
@@ -224,12 +230,6 @@
    "tarih": "2026-12-25"
   },
   {
-   "baslik": "TG Enerji, Antalya’da kuracağı GES’te yer değişikliği yapacak",
-   "url": "https://www.enerjigunlugu.net/tg-enerji-antalyada-kuracagi-geste-yer-degisikligi-yapacak-71150h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-25"
-  },
-  {
    "baslik": "Esan elektrik tüketiminin yarısını güneş enerjisi ile karşılayabilecek",
    "url": "https://yesilekonomi.com/esan-elektrik-tuketiminin-yarisini-gunes-enerjisi-ile-karsilayabilecek/",
    "kaynak": "Yeşil Ekonomi",
@@ -238,6 +238,18 @@
  ],
  "yekdemTahminElle": {},
  "haberOto": [
+  {
+   "baslik": "Enerji Bakanlığı’ndan bir Balıkesir ve Kütahya’da RES hazırlığı daha",
+   "url": "https://www.enerjigunlugu.net/enerji-bakanligindan-bir-balikesir-ve-kutahyada-res-hazirligi-daha-71172h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-28"
+  },
+  {
+   "baslik": "EPİAŞ, Gün İçi Piyasası işlemlerine 19.30’da ara verecek",
+   "url": "https://yesilhaber.net/epias-gun-ici-piyasasi-bakim-28-aralik-2026/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-28"
+  },
   {
    "baslik": "Elektrikte serbest tüketici limiti 300 kWh’ye iniyor, kimler tedarikçi seçebilir?",
    "url": "https://yesilhaber.net/serbest-tuketici-limiti-2027-300-kwh/",
@@ -465,18 +477,6 @@
    "url": "https://yesilekonomi.com/gumruk-muayene-memurlari-dernegi-skdm-rehberi-yayinladi/",
    "kaynak": "Yeşil Ekonomi",
    "tarih": "2026-12-20"
-  },
-  {
-   "baslik": "Çivril ve Bekilli-2 Depolamalı GES imar planları 15 gün süreyle askıya çıktı",
-   "url": "https://yesilhaber.net/civril-bekilli-2-depolamali-ges-imar-planlari/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-19"
-  },
-  {
-   "baslik": "2027 VAP desteğinde yatırımın 5 milyon TL’yi aşması gerekiyor",
-   "url": "https://yesilhaber.net/2027-vap-destegi-yatirim-esigi/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-19"
   }
  ],
  "haberPanel": {
