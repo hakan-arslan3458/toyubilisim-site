@@ -164,6 +164,12 @@
  },
  "haberler": [
   {
+   "baslik": "Şarj istasyonlarında tüketim yüzde 80 arttı",
+   "url": "https://www.enerjigunlugu.net/sarj-istasyonlarinda-tuketim-yuzde-80-artti-71193h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-29"
+  },
+  {
    "baslik": "Enerji Bakanlığı’ndan bir Balıkesir ve Kütahya’da RES hazırlığı daha",
    "url": "https://www.enerjigunlugu.net/enerji-bakanligindan-bir-balikesir-ve-kutahyada-res-hazirligi-daha-71172h.htm",
    "kaynak": "Enerji Günlüğü",
@@ -218,12 +224,6 @@
    "tarih": "2026-12-27"
   },
   {
-   "baslik": "EMO elektrik fatura şokuna karşı uyardı",
-   "url": "https://www.enerjigunlugu.net/emo-elektrik-fatura-sokuna-karsi-uyardi-71155h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-26"
-  },
-  {
    "baslik": "EPDK dört enerji piyasasında cezaları yüzde 27,83 artırdı",
    "url": "https://yesilhaber.net/epdk-2027-enerji-piyasalari-para-cezalari/",
    "kaynak": "Yeşil Haber",
@@ -238,6 +238,12 @@
  ],
  "yekdemTahminElle": {},
  "haberOto": [
+  {
+   "baslik": "Şarj istasyonlarında tüketim yüzde 80 arttı",
+   "url": "https://www.enerjigunlugu.net/sarj-istasyonlarinda-tuketim-yuzde-80-artti-71193h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-29"
+  },
   {
    "baslik": "Enerji Bakanlığı’ndan bir Balıkesir ve Kütahya’da RES hazırlığı daha",
    "url": "https://www.enerjigunlugu.net/enerji-bakanligindan-bir-balikesir-ve-kutahyada-res-hazirligi-daha-71172h.htm",
@@ -470,12 +476,6 @@
    "baslik": "21 Aralık: En uzun gece neden en yüksek elektrik tüketimi anlamına gelmiyor?",
    "url": "https://yesilhaber.net/21-aralik-en-uzun-gece-elektrik-tuketimi/",
    "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-21"
-  },
-  {
-   "baslik": "Aksa Afyonkarahisar RES’in türbinleri Goldwind’den",
-   "url": "https://www.enerjigunlugu.net/aksa-afyonkarahisar-resin-turbinleri-goldwindden-71072h.htm",
-   "kaynak": "Enerji Günlüğü",
    "tarih": "2026-12-21"
   }
  ],
