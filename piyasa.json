@@ -164,6 +164,12 @@
  },
  "haberler": [
   {
+   "baslik": "Enerji verimliliğinde yetki belgesi 96 bin TL, enerji yöneticisi sertifikası bedelsiz",
+   "url": "https://yesilhaber.net/enerji-verimliligi-yetki-belgesi-2027/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-30"
+  },
+  {
    "baslik": "Şarj istasyonlarında tüketim yüzde 80 arttı",
    "url": "https://www.enerjigunlugu.net/sarj-istasyonlarinda-tuketim-yuzde-80-artti-71193h.htm",
    "kaynak": "Enerji Günlüğü",
@@ -224,12 +230,6 @@
    "tarih": "2026-12-29"
   },
   {
-   "baslik": "EPİAŞ, Gün İçi Piyasası işlemlerine 19.30’da ara verecek",
-   "url": "https://yesilhaber.net/epias-gun-ici-piyasasi-bakim-28-aralik-2026/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-28"
-  },
-  {
    "baslik": "Serbest tüketici limiti 300 kWh oldu",
    "url": "https://yesilekonomi.com/serbest-tuketici-limiti-300-kwh-oldu/",
    "kaynak": "Yeşil Ekonomi",
@@ -238,6 +238,12 @@
  ],
  "yekdemTahminElle": {},
  "haberOto": [
+  {
+   "baslik": "Enerji verimliliğinde yetki belgesi 96 bin TL, enerji yöneticisi sertifikası bedelsiz",
+   "url": "https://yesilhaber.net/enerji-verimliligi-yetki-belgesi-2027/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-30"
+  },
   {
    "baslik": "Şarj istasyonlarında tüketim yüzde 80 arttı",
    "url": "https://www.enerjigunlugu.net/sarj-istasyonlarinda-tuketim-yuzde-80-artti-71193h.htm",
@@ -471,17 +477,11 @@
    "url": "https://yesilhaber.net/teias-yeni-slogan-basvurusu-2027/",
    "kaynak": "Yeşil Haber",
    "tarih": "2026-12-24"
-  },
-  {
-   "baslik": "EPDK lisanssız elektrikte mahsuplaşmayı değiştirdi",
-   "url": "https://yesilhaber.net/epdk-lisanssiz-elektrik-mahsuplasma-15129/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-23"
   }
  ],
  "haberPanel": {
   "ekle": [],
   "gizle": []
  },
- "haberKontrol": "2026-12-29"
+ "haberKontrol": "2026-12-30"
 }
