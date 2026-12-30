@@ -19,3 +19,13 @@
   document.addEventListener('pointerdown', e => { if (acik() && !header.contains(e.target)) ayarla(false); });
   dar.addEventListener('change', () => ayarla(false));
 })();
+/* Reklam ve paylaşım kaynağını sayfalar arasında adres üzerinden taşır; çerez veya kayıt kullanmaz. */
+(() => {
+  const kaynak = new URLSearchParams(location.search).get('kaynak');
+  if (!['reklam-ptf', 'reklam-danismanlik', 'linkedin', 'whatsapp'].includes(kaynak)) return;
+  document.querySelectorAll('a[href]').forEach(a => {
+    if (a.origin !== location.origin || a.getAttribute('href').startsWith('#') || a.hasAttribute('download')) return;
+    if (!/(\.html|\/)$/.test(a.pathname)) return;
+    const u = new URL(a.href); u.searchParams.set('kaynak', kaynak); a.href = u.href;
+  });
+})();
