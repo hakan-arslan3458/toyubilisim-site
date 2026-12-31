@@ -164,6 +164,12 @@
  },
  "haberler": [
   {
+   "baslik": "Türkiye ETS’de yıllık katılım ücreti 150 bin TL’ye çıkıyor",
+   "url": "https://yesilhaber.net/turkiye-ets-2027-yillik-katilim-ucreti/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-31"
+  },
+  {
    "baslik": "Enerji verimliliğinde yetki belgesi 96 bin TL, enerji yöneticisi sertifikası bedelsiz",
    "url": "https://yesilhaber.net/enerji-verimliligi-yetki-belgesi-2027/",
    "kaynak": "Yeşil Haber",
@@ -200,12 +206,6 @@
    "tarih": "2026-12-30"
   },
   {
-   "baslik": "YEKA’da inşaat yarışı başladı, bir yıllık gecikme neye mal olur?",
-   "url": "https://yesilhaber.net/yeka-insaat-yarisi-gecikme-maliyeti/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-30"
-  },
-  {
    "baslik": "Kosova 200 MW kapasiteli rüzgar enerjisi ihalesi başlattı",
    "url": "https://www.enerjigunlugu.net/kosova-200-mw-kapasiteli-ruzgar-enerjisi-ihalesi-baslatti-71219h.htm",
    "kaynak": "Enerji Günlüğü",
@@ -238,6 +238,12 @@
  ],
  "yekdemTahminElle": {},
  "haberOto": [
+  {
+   "baslik": "Türkiye ETS’de yıllık katılım ücreti 150 bin TL’ye çıkıyor",
+   "url": "https://yesilhaber.net/turkiye-ets-2027-yillik-katilim-ucreti/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2026-12-31"
+  },
   {
    "baslik": "Enerji verimliliğinde yetki belgesi 96 bin TL, enerji yöneticisi sertifikası bedelsiz",
    "url": "https://yesilhaber.net/enerji-verimliligi-yetki-belgesi-2027/",
@@ -470,12 +476,6 @@
    "baslik": "EPDK’dan raporu geçiren elektrik şirketlerine ceza uyarısı",
    "url": "https://www.enerjigunlugu.net/epdkdan-raporu-geciren-elektrik-sirketlerine-ceza-uyarisi-71153h.htm",
    "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-25"
-  },
-  {
-   "baslik": "Akseki’de dört depolamalı güneş projesi yeniden ÇED sürecinde",
-   "url": "https://yesilhaber.net/akseki-depolamali-gunes-ced-projeleri/",
-   "kaynak": "Yeşil Haber",
    "tarih": "2026-12-25"
   }
  ],
