@@ -164,6 +164,12 @@
  },
  "haberler": [
   {
+   "baslik": "EPDK’nin 2025 gelir fazlası 1,89 milyar TL’ye çıktı",
+   "url": "https://yesilhaber.net/epdk-2025-program-disi-gider-hazine-gelir-fazlasi/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2027-01-01"
+  },
+  {
    "baslik": "Türkiye ETS’de yıllık katılım ücreti 150 bin TL’ye çıkıyor",
    "url": "https://yesilhaber.net/turkiye-ets-2027-yillik-katilim-ucreti/",
    "kaynak": "Yeşil Haber",
@@ -218,12 +224,6 @@
    "tarih": "2026-12-31"
   },
   {
-   "baslik": "TEİAŞ’ın 2027 iletim tarifesi 81 ilde nasıl değişiyor?",
-   "url": "https://yesilhaber.net/teias-2027-iletim-tarifesi-15-bolge/",
-   "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-31"
-  },
-  {
    "baslik": "2026 YEKA yarışmalarının sözleşmeleri imzalandı",
    "url": "https://yesilekonomi.com/2026-yeka-yarismalarinin-sozlesmeleri-imzalandi/",
    "kaynak": "Yeşil Ekonomi",
@@ -232,6 +232,12 @@
  ],
  "yekdemTahminElle": {},
  "haberOto": [
+  {
+   "baslik": "EPDK’nin 2025 gelir fazlası 1,89 milyar TL’ye çıktı",
+   "url": "https://yesilhaber.net/epdk-2025-program-disi-gider-hazine-gelir-fazlasi/",
+   "kaynak": "Yeşil Haber",
+   "tarih": "2027-01-01"
+  },
   {
    "baslik": "Türkiye ETS’de yıllık katılım ücreti 150 bin TL’ye çıkıyor",
    "url": "https://yesilhaber.net/turkiye-ets-2027-yillik-katilim-ucreti/",
@@ -464,12 +470,6 @@
    "baslik": "Lisanssız GES’te 10 yıl dolunca yüzde 10 kuralı neden uygulanmıyor?",
    "url": "https://yesilhaber.net/epdk-2027-lisans-bedeli-lisanssiz-ges/",
    "kaynak": "Yeşil Haber",
-   "tarih": "2026-12-27"
-  },
-  {
-   "baslik": "Sanayi bölgelerinde elektrik dağıtım tarifesi açıklandı",
-   "url": "https://www.enerjigunlugu.net/sanayi-bolgelerinde-elektrik-dagitim-tarifesi-aciklandi-71161h.htm",
-   "kaynak": "Enerji Günlüğü",
    "tarih": "2026-12-27"
   }
  ],
