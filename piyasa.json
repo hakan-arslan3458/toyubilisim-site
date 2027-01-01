@@ -164,6 +164,12 @@
  },
  "haberler": [
   {
+   "baslik": "Aralık ayı elektrik üretimi yüzde 7.4 yükseldi",
+   "url": "https://www.enerjigunlugu.net/aralik-ayi-elektrik-uretimi-yuzde-7-4-yukseldi-71246h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2027-01-02"
+  },
+  {
    "baslik": "EPDK’nin 2025 gelir fazlası 1,89 milyar TL’ye çıktı",
    "url": "https://yesilhaber.net/epdk-2025-program-disi-gider-hazine-gelir-fazlasi/",
    "kaynak": "Yeşil Haber",
@@ -218,12 +224,6 @@
    "tarih": "2026-12-31"
   },
   {
-   "baslik": "Elektrik piyasasında yeni fiyat limiti",
-   "url": "https://www.enerjigunlugu.net/elektrik-piyasasinda-yeni-fiyat-limiti-71228h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-31"
-  },
-  {
    "baslik": "2026 YEKA yarışmalarının sözleşmeleri imzalandı",
    "url": "https://yesilekonomi.com/2026-yeka-yarismalarinin-sozlesmeleri-imzalandi/",
    "kaynak": "Yeşil Ekonomi",
@@ -232,6 +232,12 @@
  ],
  "yekdemTahminElle": {},
  "haberOto": [
+  {
+   "baslik": "Aralık ayı elektrik üretimi yüzde 7.4 yükseldi",
+   "url": "https://www.enerjigunlugu.net/aralik-ayi-elektrik-uretimi-yuzde-7-4-yukseldi-71246h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2027-01-02"
+  },
   {
    "baslik": "EPDK’nin 2025 gelir fazlası 1,89 milyar TL’ye çıktı",
    "url": "https://yesilhaber.net/epdk-2025-program-disi-gider-hazine-gelir-fazlasi/",
@@ -465,17 +471,11 @@
    "url": "https://www.enerjigunlugu.net/aksa-kirsehir-ges-projesinde-alan-artisi-yapacak-71173h.htm",
    "kaynak": "Enerji Günlüğü",
    "tarih": "2026-12-28"
-  },
-  {
-   "baslik": "Kalyon PV'nin öz tüketim GES'lerinde son viraj",
-   "url": "https://www.enerjigunlugu.net/kalyon-pvnin-oz-tuketim-geslerinde-son-viraj-71182h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-28"
   }
  ],
  "haberPanel": {
   "ekle": [],
   "gizle": []
  },
- "haberKontrol": "2027-01-01"
+ "haberKontrol": "2027-01-02"
 }
