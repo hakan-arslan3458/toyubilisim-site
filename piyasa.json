@@ -164,12 +164,6 @@
  },
  "haberler": [
   {
-   "baslik": "Aralık ayı elektrik üretimi yüzde 7.4 yükseldi",
-   "url": "https://www.enerjigunlugu.net/aralik-ayi-elektrik-uretimi-yuzde-7-4-yukseldi-71246h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2027-01-02"
-  },
-  {
    "baslik": "HES lisans harçlarında 2027 gelir tahmini 1,95 milyar TL’ye çıktı",
    "url": "https://yesilhaber.net/hes-lisans-harclari-2027-gelir-tahmini/",
    "kaynak": "Yeşil Haber",
@@ -180,6 +174,24 @@
    "url": "https://yesilhaber.net/ocak-2027-yekdem-fiyatlari/",
    "kaynak": "Yeşil Haber",
    "tarih": "2027-01-02"
+  },
+  {
+   "baslik": "50 kilovata kadar lisanssız santraller ve pay devri ücretsiz",
+   "url": "https://www.enerjigunlugu.net/50-kilovata-kadar-lisanssiz-santraller-ve-pay-devri-ucretsiz-71244h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2027-01-02"
+  },
+  {
+   "baslik": "Çatı ve cephe GES'e onay ücreti muafiyet",
+   "url": "https://www.enerjigunlugu.net/cati-ve-cephe-gese-onay-ucreti-muafiyet-71245h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2027-01-02"
+  },
+  {
+   "baslik": "Aralık ayı elektrik üretimi yüzde 7.4 yükseldi",
+   "url": "https://www.enerjigunlugu.net/aralik-ayi-elektrik-uretimi-yuzde-7-4-yukseldi-71246h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2027-01-01"
   },
   {
    "baslik": "EPDK’nin 2025 gelir fazlası 1,89 milyar TL’ye çıktı",
@@ -210,34 +222,10 @@
    "url": "https://yesilhaber.net/turkiye-ets-2027-yillik-katilim-ucreti/",
    "kaynak": "Yeşil Haber",
    "tarih": "2026-12-31"
-  },
-  {
-   "baslik": "YEKDEM maliyetinde zirve mayısta",
-   "url": "https://www.enerjigunlugu.net/yekdem-maliyetinde-zirve-mayista-71232h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-31"
-  },
-  {
-   "baslik": "TEİAŞ'ta 2027-2029 dönemi yatırım hedefi 335 milyar lira",
-   "url": "https://www.enerjigunlugu.net/teiasta-2027-2029-donemi-yatirim-hedefi-335-milyar-lira-71230h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-31"
-  },
-  {
-   "baslik": "2026 YEKA yarışmalarının sözleşmeleri imzalandı",
-   "url": "https://yesilekonomi.com/2026-yeka-yarismalarinin-sozlesmeleri-imzalandi/",
-   "kaynak": "Yeşil Ekonomi",
-   "tarih": "2026-12-29"
   }
  ],
  "yekdemTahminElle": {},
  "haberOto": [
-  {
-   "baslik": "Aralık ayı elektrik üretimi yüzde 7.4 yükseldi",
-   "url": "https://www.enerjigunlugu.net/aralik-ayi-elektrik-uretimi-yuzde-7-4-yukseldi-71246h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2027-01-02"
-  },
   {
    "baslik": "HES lisans harçlarında 2027 gelir tahmini 1,95 milyar TL’ye çıktı",
    "url": "https://yesilhaber.net/hes-lisans-harclari-2027-gelir-tahmini/",
@@ -249,6 +237,24 @@
    "url": "https://yesilhaber.net/ocak-2027-yekdem-fiyatlari/",
    "kaynak": "Yeşil Haber",
    "tarih": "2027-01-02"
+  },
+  {
+   "baslik": "50 kilovata kadar lisanssız santraller ve pay devri ücretsiz",
+   "url": "https://www.enerjigunlugu.net/50-kilovata-kadar-lisanssiz-santraller-ve-pay-devri-ucretsiz-71244h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2027-01-02"
+  },
+  {
+   "baslik": "Çatı ve cephe GES'e onay ücreti muafiyet",
+   "url": "https://www.enerjigunlugu.net/cati-ve-cephe-gese-onay-ucreti-muafiyet-71245h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2027-01-02"
+  },
+  {
+   "baslik": "Aralık ayı elektrik üretimi yüzde 7.4 yükseldi",
+   "url": "https://www.enerjigunlugu.net/aralik-ayi-elektrik-uretimi-yuzde-7-4-yukseldi-71246h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2027-01-01"
   },
   {
    "baslik": "EPDK’nin 2025 gelir fazlası 1,89 milyar TL’ye çıktı",
@@ -271,6 +277,12 @@
   {
    "baslik": "EPDK karbon piyasası ücretlerini belirledi",
    "url": "https://www.enerjigunlugu.net/epdk-karbon-piyasasi-ucretlerini-belirledi-71241h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2027-01-01"
+  },
+  {
+   "baslik": "Yıllık elektrik üretimi %3.3 arttı: 365.9 milyar kWh",
+   "url": "https://www.enerjigunlugu.net/yillik-elektrik-uretimi-3-3-artti-365-9-milyar-kwh-71239h.htm",
    "kaynak": "Enerji Günlüğü",
    "tarih": "2027-01-01"
   },
@@ -349,6 +361,12 @@
   {
    "baslik": "EPDK, TEİAŞ iletim bedellerini onayladI",
    "url": "https://www.enerjigunlugu.net/epdk-teias-iletim-bedellerini-onayladi-71234h.htm",
+   "kaynak": "Enerji Günlüğü",
+   "tarih": "2026-12-31"
+  },
+  {
+   "baslik": "Gün öncesi elektrik piyasasında tavan fiyat 7500 TL'ye çıktı",
+   "url": "https://www.enerjigunlugu.net/gun-oncesi-elektrik-piyasasinda-tavan-fiyat-7500-tlye-cikti-71228h.htm",
    "kaynak": "Enerji Günlüğü",
    "tarih": "2026-12-31"
   },
@@ -447,30 +465,6 @@
    "url": "https://www.enerjigunlugu.net/ruzgar-ve-guneste-2-bin-285-mwlik-yeka-imzasi-71201h.htm",
    "kaynak": "Enerji Günlüğü",
    "tarih": "2026-12-29"
-  },
-  {
-   "baslik": "Metgün Enerji Sivas RES yatırımı sözleşmesini imzaladı",
-   "url": "https://www.enerjigunlugu.net/metgun-enerji-sivas-res-yatirimi-sozlesmesini-imzaladi-71202h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-29"
-  },
-  {
-   "baslik": "Özyaşar GES Erkenek projesinde kurulu güç artıyor",
-   "url": "https://www.enerjigunlugu.net/ozyasar-ges-erkenek-projesinde-kurulu-guc-artiyor-71204h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-29"
-  },
-  {
-   "baslik": "2026 YEKA yarışmalarının sözleşmeleri imzalandı",
-   "url": "https://yesilekonomi.com/2026-yeka-yarismalarinin-sozlesmeleri-imzalandi/",
-   "kaynak": "Yeşil Ekonomi",
-   "tarih": "2026-12-29"
-  },
-  {
-   "baslik": "Enerji Bakanlığı’ndan bir Balıkesir ve Kütahya’da RES hazırlığı daha",
-   "url": "https://www.enerjigunlugu.net/enerji-bakanligindan-bir-balikesir-ve-kutahyada-res-hazirligi-daha-71172h.htm",
-   "kaynak": "Enerji Günlüğü",
-   "tarih": "2026-12-28"
   }
  ],
  "haberPanel": {
